@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<title>NOKTA — Cliff Retreat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Archivo+Expanded:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ink:#0a1612;
+    --ink-2:#132420;
+    --paper:#f5f1e6;
+    --paper-dim:#e8e1cf;
+    --teal:#2ec4b6;
+    --teal-deep:#1a8f84;
+    --coral:#ff6b35;
+    --coral-deep:#d9481a;
+    --stone:#c9a876;
+    --line: rgba(245,241,230,0.18);
+    --line-strong: rgba(245,241,230,0.32);
+  }
+  /* Single committed visual world: cinematic night-lake mood in both themes.
+     We still separate tokens per the light/dark contract, but this brand's
+     "home" is dark — light mode swaps only the reading surfaces. */
+  :root[data-theme="light"]{
+    --ink:#0a1612;
+    --paper:#f5f1e6;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.5;
+    overflow-x:clip;
+    cursor:none;
+  }
+  @media (hover:none), (pointer:coarse){ body{cursor:auto;} }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--coral);color:var(--ink);}
+
+  h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:400;text-wrap:balance;line-height:0.98;}
+
+  .wrap{max-width:1400px;margin:0 auto;padding:0 clamp(20px,4vw,64px);}
+  .eyebrow{
+    font-family:'Archivo Expanded',sans-serif;font-weight:600;font-size:0.72rem;
+    letter-spacing:0.22em;text-transform:uppercase;color:var(--teal);
+    display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--coral);}
+  .num-tag{font-family:'Archivo Expanded',sans-serif;font-weight:600;letter-spacing:0.08em;color:var(--stone);font-size:0.85rem;}
+
+  button{font-family:inherit;cursor:none;border:none;background:none;color:inherit;}
+  @media (hover:none), (pointer:coarse){ button, a{cursor:pointer;} }
+
+  /* ---------------- custom cursor ---------------- */
+  #cursor{
+    position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;
+    background:var(--coral);pointer-events:none;z-index:9999;
+    transform:translate(-50%,-50%);mix-blend-mode:difference;
+    transition:width .25s ease, height .25s ease, background .25s ease;
+  }
+  #cursor.big{width:64px;height:64px;background:var(--teal);}
+  @media (hover:none), (pointer:coarse){ #cursor{display:none;} }
+
+  /* ---------------- scroll progress ---------------- */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--coral));
+    z-index:9998;width:0%;transition:width .1s linear;
+  }
+
+  /* ---------------- loader ---------------- */
+  #loader{
+    position:fixed;inset:0;background:var(--ink);z-index:10000;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  #loader.done{opacity:0;visibility:hidden;pointer-events:none;}
+  .loader-mark{font-family:'Fraunces',serif;font-size:clamp(2.4rem,8vw,4rem);letter-spacing:0.02em;
+    opacity:0;transform:translateY(14px);animation:loaderIn 1s ease forwards .15s;}
+  .loader-bar{width:180px;height:1px;background:var(--line);position:relative;overflow:hidden;}
+  .loader-bar::after{content:"";position:absolute;inset:0;background:var(--teal);transform:scaleX(0);
+    transform-origin:left;animation:loaderBar 1.4s cubic-bezier(.6,0,.2,1) forwards .3s;}
+  @keyframes loaderIn{to{opacity:1;transform:none;}}
+  @keyframes loaderBar{to{transform:scaleX(1);}}
+  @media (prefers-reduced-motion: reduce){
+    #loader{display:none;}
+  }
+
+  /* ---------------- nav ---------------- */
+  header.site{
+    position:fixed;top:0;left:0;right:0;z-index:200;padding:26px 0;
+    mix-blend-mode:difference;
+  }
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;}
+  .brand{font-family:'Fraunces',serif;font-size:1.3rem;letter-spacing:0.03em;color:var(--paper);
+    display:flex;align-items:baseline;gap:8px;}
+  .brand .dot{color:var(--coral);}
+  nav.links{display:flex;gap:clamp(16px,2vw,38px);font-family:'Archivo Expanded',sans-serif;font-size:0.72rem;
+    letter-spacing:0.14em;text-transform:uppercase;}
+  nav.links a{position:relative;padding-bottom:3px;}
+  nav.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--paper);
+    transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.6,0,.2,1);}
+  nav.links a:hover::after{transform:scaleX(1);transform-origin:left;}
+  .nav-right{display:flex;align-items:center;gap:20px;}
+  .lang-toggle{display:flex;gap:2px;font-family:'Archivo Expanded',sans-serif;font-size:0.7rem;letter-spacing:0.08em;}
+  .lang-toggle button{padding:5px 9px;border:1px solid var(--line-strong);color:var(--paper);opacity:0.55;transition:opacity .25s;}
+  .lang-toggle button.active{opacity:1;border-color:var(--paper);}
+  .menu-btn{display:none;font-family:'Archivo Expanded',sans-serif;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Archivo Expanded',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+    padding:15px 26px;border-radius:100px;position:relative;overflow:hidden;isolation:isolate;
+  }
+  .btn-solid{background:var(--coral);color:var(--ink);}
+  .btn-solid span.arrow{transition:transform .3s cubic-bezier(.6,0,.2,1);}
+  .btn-solid:hover span.arrow{transform:translateX(5px);}
+  .btn-outline{border:1px solid var(--line-strong);color:var(--paper);}
+  .btn-outline:hover{border-color:var(--paper);}
+  .magnetic{transition:transform .25s cubic-bezier(.2,.8,.2,1);}
+
+  /* ---------------- reveal ---------------- */
+  .reveal{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1);}
+    .reveal.in{opacity:1;transform:none;}
+    .reveal-scale{opacity:0;transform:scale(1.08);transition:opacity 1.2s ease, transform 1.4s cubic-bezier(.2,.8,.2,1);}
+    .reveal-scale.in{opacity:1;transform:scale(1);}
+  }
+
+  /* ==================== HERO ==================== */
+  .hero{
+    position:relative;height:100vh;min-height:640px;display:flex;flex-direction:column;
+    justify-content:flex-end;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+  }
+  .hero-bg svg{width:100%;height:100%;display:block;}
+  .hero-bg .veil{position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(10,22,18,0.15) 0%, rgba(10,22,18,0.35) 55%, rgba(10,22,18,0.92) 100%);}
+  .hero-content{position:relative;z-index:2;padding-bottom:clamp(40px,6vw,80px);}
+  .hero-top-row{display:flex;justify-content:space-between;align-items:flex-start;padding-top:120px;}
+  .hero-loc{font-family:'Archivo Expanded',sans-serif;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--paper);opacity:0.8;text-align:right;}
+  .hero-title{
+    font-size:clamp(3.6rem,11vw,9.5rem);letter-spacing:-0.01em;color:var(--paper);
+    margin-top:18px;
+  }
+  .hero-title .line{display:block;overflow:hidden;}
+  .hero-title .line span{display:inline-block;transform:translateY(110%);
+    animation:lineUp 1.1s cubic-bezier(.2,.8,.2,1) forwards;}
+  .hero-title .line:nth-child(1) span{animation-delay:1.1s;}
+  .hero-title .line:nth-child(2) span{animation-delay:1.25s;color:var(--teal);}
+  .hero-title .line:nth-child(3) span{animation-delay:1.4s;}
+  @keyframes lineUp{to{transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){
+    .hero-title .line span{transform:none;animation:none;}
+  }
+  .hero-sub{display:flex;justify-content:space-between;align-items:flex-end;margin-top:32px;gap:24px;flex-wrap:wrap;}
+  .hero-tagline{max-width:38ch;font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;color:var(--paper-dim);}
+  .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;font-family:'Archivo Expanded',sans-serif;
+    font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--paper);opacity:0.75;}
+  .scroll-cue .line-anim{width:1px;height:36px;background:var(--line-strong);position:relative;overflow:hidden;}
+  .scroll-cue .line-anim::after{content:"";position:absolute;top:-100%;left:0;right:0;height:100%;background:var(--teal);
+    animation:scrollcue 1.8s ease-in-out infinite;}
+  @keyframes scrollcue{0%{top:-100%;}50%{top:100%;}100%{top:100%;}}
+
+  /* booking bar */
+  .booking-bar{
+    position:relative;z-index:3;background:var(--paper);color:var(--ink);
+    display:grid;grid-template-columns:repeat(4,1fr) auto;
+  }
+  .booking-bar .field{padding:20px clamp(18px,2.4vw,30px);border-right:1px solid rgba(10,22,18,0.12);}
+  .booking-bar .field:last-of-type{border-right:none;}
+  .booking-bar label{display:block;font-family:'Archivo Expanded',sans-serif;font-size:0.62rem;font-weight:600;
+    letter-spacing:0.12em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:6px;}
+  .booking-bar input, .booking-bar select{
+    border:none;background:none;font-family:'Fraunces',serif;font-size:1.05rem;color:var(--ink);width:100%;
+  }
+  .booking-bar input:focus, .booking-bar select:focus{outline:none;}
+  .booking-cta{display:flex;align-items:stretch;}
+  .booking-cta button{background:var(--ink);color:var(--paper);padding:0 34px;font-family:'Archivo Expanded',sans-serif;
+    font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;
+    display:flex;align-items:center;gap:10px;transition:background .3s;}
+  .booking-cta button:hover{background:var(--coral-deep);}
+  @media (max-width:900px){
+    .booking-bar{grid-template-columns:1fr 1fr;}
+    .booking-bar .field{border-right:none;border-bottom:1px solid rgba(10,22,18,0.12);}
+    .booking-cta{grid-column:1/-1;}
+    .booking-cta button{width:100%;justify-content:center;padding:20px;}
+  }
+
+  /* ==================== SECTION SCAFFOLD ==================== */
+  section{position:relative;}
+  .pad{padding:clamp(90px,12vw,180px) 0;}
+
+  /* ---------------- INTRO: oversized crossing typography ---------------- */
+  .intro{background:var(--ink);overflow:hidden;}
+  .intro-marquee{white-space:nowrap;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:22px 0;margin-bottom:clamp(60px,10vw,120px);}
+  .intro-marquee .track{display:inline-block;animation:marquee 26s linear infinite;}
+  .intro-marquee span{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.4rem,3vw,2.2rem);
+    color:var(--paper-dim);padding:0 2.5rem;}
+  .intro-marquee span.accent{color:var(--teal);font-style:normal;font-family:'Archivo Expanded',sans-serif;
+    text-transform:uppercase;letter-spacing:0.1em;font-size:0.9rem;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:end;}
+  .intro-huge{font-size:clamp(3rem,7.4vw,6.4rem);color:var(--paper);}
+  .intro-huge em{font-style:italic;color:var(--teal);}
+  .intro-copy{max-width:46ch;color:var(--paper-dim);font-size:1.05rem;padding-bottom:10px;}
+  .intro-stats{display:flex;gap:clamp(30px,5vw,64px);margin-top:clamp(60px,8vw,100px);flex-wrap:wrap;
+    border-top:1px solid var(--line);padding-top:36px;}
+  .stat b{display:block;font-family:'Fraunces',serif;font-size:2.6rem;color:var(--coral);}
+  .stat span{font-family:'Archivo Expanded',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone);}
+
+  /* ---------------- ROOMS: horizontal scroll showcase ---------------- */
+  .rooms-pin{height:400vh;position:relative;background:var(--ink);}
+  .rooms-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;}
+  .rooms-head{position:absolute;top:120px;left:0;right:0;z-index:2;}
+  .rooms-track{display:flex;will-change:transform;padding-left:clamp(20px,4vw,64px);}
+  .room-panel{
+    flex:0 0 auto;width:min(82vw,900px);margin-right:clamp(20px,3vw,48px);
+    display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(16px,2.5vw,40px);align-items:center;
+  }
+  .room-visual{aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative;}
+  .room-visual svg{width:100%;height:100%;}
+  .room-visual .idx{position:absolute;top:20px;left:20px;font-family:'Archivo Expanded',sans-serif;
+    font-size:0.75rem;letter-spacing:0.1em;color:var(--paper);background:rgba(10,22,18,0.5);
+    padding:6px 12px;border-radius:100px;backdrop-filter:blur(6px);}
+  .room-info h3{font-size:clamp(1.8rem,3vw,2.6rem);color:var(--paper);margin-bottom:14px;}
+  .room-info p{color:var(--paper-dim);font-size:0.95rem;max-width:32ch;margin-bottom:22px;}
+  .room-meta{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;}
+  .room-meta span{font-family:'Archivo Expanded',sans-serif;font-size:0.72rem;letter-spacing:0.06em;
+    color:var(--stone);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;}
+  .room-meta span b{color:var(--paper);font-family:'Inter',sans-serif;font-weight:600;}
+  .room-price{font-family:'Fraunces',serif;font-size:2rem;color:var(--teal);margin-bottom:20px;}
+  .room-price small{display:block;font-family:'Archivo Expanded',sans-serif;font-size:0.62rem;color:var(--stone);
+    letter-spacing:0.1em;text-transform:uppercase;}
+  .rooms-progress{position:absolute;bottom:60px;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);
+    height:1px;background:var(--line);z-index:2;}
+  .rooms-progress .fill{height:100%;background:var(--coral);width:0%;}
+  @media (max-width:760px){
+    .room-panel{grid-template-columns:1fr;width:88vw;}
+  }
+
+  /* ---------------- EXPERIENCE: fullscreen floating type ---------------- */
+  .exp-hero{
+    height:100vh;min-height:560px;position:relative;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;background:var(--ink-2);
+  }
+  .exp-hero .bgsvg{position:absolute;inset:0;}
+  .exp-hero .bgsvg svg{width:100%;height:100%;}
+  .exp-floating{position:relative;z-index:2;text-align:center;}
+  .exp-floating .eyebrow{justify-content:center;margin-bottom:20px;}
+  .exp-floating .eyebrow::before{display:none;}
+  .exp-floating h2{font-size:clamp(3rem,9vw,7.5rem);color:var(--paper);}
+  .exp-floating h2 em{color:var(--coral);font-style:italic;}
+
+  .exp-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:2px;background:var(--line);
+    -webkit-overflow-scrolling:touch;}
+  .exp-strip::-webkit-scrollbar{height:6px;}
+  .exp-strip::-webkit-scrollbar-thumb{background:var(--line-strong);}
+  .exp-card{
+    scroll-snap-align:start;flex:0 0 min(72vw,460px);aspect-ratio:3/4;position:relative;
+    background:var(--ink);overflow:hidden;
+  }
+  .exp-card svg{width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);}
+  .exp-card:hover svg{transform:scale(1.08);}
+  .exp-card-label{position:absolute;left:22px;bottom:22px;z-index:2;}
+  .exp-card-label .eyebrow{color:var(--teal);margin-bottom:6px;}
+  .exp-card-label .eyebrow::before{display:none;}
+  .exp-card-label h4{color:var(--paper);font-size:1.5rem;}
+  .exp-card::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 45%, rgba(10,22,18,0.85) 100%);}
+
+  /* ---------------- DINING: editorial asymmetric ---------------- */
+  .dining{background:var(--paper);color:var(--ink);}
+  .dining-grid{display:grid;grid-template-columns:0.9fr 1.4fr 0.7fr;gap:20px;align-items:start;}
+  .dining-photo-a{aspect-ratio:3/4;border-radius:4px;overflow:hidden;margin-top:60px;}
+  .dining-photo-b{aspect-ratio:4/3;border-radius:4px;overflow:hidden;}
+  .dining-copy{padding:0 8px;}
+  .dining-copy .eyebrow{color:var(--teal-deep);}
+  .dining-copy .eyebrow::before{background:var(--coral-deep);}
+  .dining-copy h2{font-size:clamp(2rem,4vw,3.4rem);margin:18px 0 20px;}
+  .dining-copy p{color:#3f4a44;max-width:40ch;font-size:1rem;margin-bottom:26px;}
+  .dining-facts{display:flex;flex-direction:column;gap:0;}
+  .dining-facts div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(10,22,18,0.14);
+    font-size:0.9rem;}
+  .dining-facts div span:first-child{color:#5c6862;font-family:'Archivo Expanded',sans-serif;font-size:0.7rem;
+    letter-spacing:0.06em;text-transform:uppercase;}
+  .dining-facts div span:last-child{font-family:'Fraunces',serif;font-style:italic;}
+  @media (max-width:900px){
+    .dining-grid{grid-template-columns:1fr;}
+    .dining-photo-a{margin-top:0;}
+  }
+
+  /* ---------------- AMENITIES: animated visual grid ---------------- */
+  .amenities{background:var(--ink);}
+  .am-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:12px;margin-top:60px;}
+  .am-cell{
+    border:1px solid var(--line);border-radius:4px;padding:22px;display:flex;flex-direction:column;
+    justify-content:space-between;position:relative;overflow:hidden;transition:border-color .3s, transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .am-cell:hover{border-color:var(--teal);transform:translateY(-4px);}
+  .am-cell .icon{font-size:1.6rem;}
+  .am-cell h5{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--paper);font-weight:500;}
+  .am-cell span.small{font-family:'Archivo Expanded',sans-serif;font-size:0.65rem;letter-spacing:0.06em;
+    text-transform:uppercase;color:var(--stone);}
+  .am-1{grid-column:span 3;grid-row:span 2;background:linear-gradient(135deg, rgba(46,196,182,0.14), transparent);}
+  .am-2{grid-column:span 3;grid-row:span 1;}
+  .am-3{grid-column:span 3;grid-row:span 1;}
+  .am-4{grid-column:span 2;grid-row:span 2;background:linear-gradient(135deg, rgba(255,107,53,0.14), transparent);}
+  .am-5{grid-column:span 2;grid-row:span 2;}
+  .am-6{grid-column:span 2;grid-row:span 2;}
+  @media (max-width:900px){
+    .am-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px;}
+    .am-1,.am-4,.am-5,.am-6{grid-column:span 2;grid-row:span 2;}
+    .am-2,.am-3{grid-column:span 2;grid-row:span 1;}
+  }
+
+  /* ---------------- GALLERY: exhibition wall ---------------- */
+  .gallery{background:var(--paper);color:var(--ink);}
+  .gallery-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:20px;}
+  .gallery-head h2{font-size:clamp(2.2rem,4.6vw,4rem);}
+  .g-filters{display:flex;gap:8px;flex-wrap:wrap;}
+  .g-filters button{font-family:'Archivo Expanded',sans-serif;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;
+    padding:10px 18px;border:1px solid rgba(10,22,18,0.2);border-radius:100px;color:#3f4a44;transition:all .25s;}
+  .g-filters button.active, .g-filters button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .g-wall{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;grid-auto-flow:dense;}
+  .g-tile{border-radius:4px;overflow:hidden;cursor:zoom-in;position:relative;}
+  .g-tile svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+  .g-tile:hover svg{transform:scale(1.06);}
+  .g-tile.hide{display:none;}
+  .gt-a{grid-column:span 3;grid-row:span 2;}
+  .gt-b{grid-column:span 3;grid-row:span 1;}
+  .gt-c{grid-column:span 2;grid-row:span 2;}
+  .gt-d{grid-column:span 2;grid-row:span 1;}
+  .gt-e{grid-column:span 2;grid-row:span 1;}
+  @media (max-width:860px){
+    .g-wall{grid-template-columns:repeat(2,1fr);}
+    .gt-a,.gt-c{grid-column:span 2;grid-row:span 2;}
+    .gt-b,.gt-d,.gt-e{grid-column:span 2;grid-row:span 1;}
+  }
+
+  .lightbox{position:fixed;inset:0;background:rgba(10,22,18,0.96);z-index:1000;
+    display:flex;align-items:center;justify-content:center;padding:6vw;opacity:0;pointer-events:none;transition:opacity .35s;}
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox svg{max-width:100%;max-height:82vh;}
+  .lightbox-close{position:absolute;top:28px;right:32px;color:var(--paper);font-family:'Archivo Expanded',sans-serif;
+    font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;}
+
+  /* ---------------- REVIEWS ---------------- */
+  .reviews{background:var(--ink);}
+  .reviews-top{display:flex;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:56px;}
+  .rating-big{font-family:'Fraunces',serif;font-size:clamp(4rem,9vw,7rem);color:var(--coral);line-height:0.9;}
+  .review-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;}
+  .review-card{
+    scroll-snap-align:start;flex:0 0 min(80vw,420px);background:var(--ink-2);border:1px solid var(--line);
+    border-radius:4px;padding:32px;display:flex;flex-direction:column;gap:20px;
+  }
+  .review-stars{color:var(--teal);letter-spacing:3px;}
+  .review-quote{font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;color:var(--paper);}
+  .review-who{display:flex;justify-content:space-between;font-family:'Archivo Expanded',sans-serif;
+    font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--stone);border-top:1px solid var(--line);
+    padding-top:16px;margin-top:auto;}
+
+  /* ---------------- LOCATION: cinematic map ---------------- */
+  .location{position:relative;height:90vh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;}
+  .location .bgsvg{position:absolute;inset:0;}
+  .location .bgsvg svg{width:100%;height:100%;}
+  .location-content{position:relative;z-index:2;width:100%;padding-bottom:70px;}
+  .loc-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;}
+  .loc-inner h2{font-size:clamp(2.4rem,5vw,4.4rem);color:var(--paper);}
+  .loc-list{display:flex;flex-direction:column;gap:0;}
+  .loc-item{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line-strong);font-size:0.92rem;}
+  .loc-item b{font-family:'Fraunces',serif;font-weight:500;color:var(--paper);}
+  .loc-item span{color:var(--teal);font-family:'Archivo Expanded',sans-serif;font-size:0.78rem;}
+  @media (max-width:860px){ .loc-inner{grid-template-columns:1fr;} }
+
+  /* ---------------- FINAL CTA: dramatic fullscreen ---------------- */
+  .final-cta{
+    height:100vh;min-height:600px;position:relative;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;background:var(--ink);
+  }
+  .final-cta .bgsvg{position:absolute;inset:0;opacity:0.9;}
+  .final-cta .bgsvg svg{width:100%;height:100%;}
+  .final-cta-content{position:relative;z-index:2;text-align:center;}
+  .final-cta h2{font-size:clamp(3.2rem,10vw,8.5rem);color:var(--paper);}
+  .final-cta h2 em{color:var(--coral);font-style:italic;}
+  .final-cta p{font-family:'Fraunces',serif;font-style:italic;color:var(--paper-dim);font-size:1.2rem;margin:24px auto 40px;max-width:40ch;}
+  .final-cta .btn{font-size:0.8rem;padding:20px 40px;}
+
+  /* ---------------- FOOTER ---------------- */
+  footer{background:var(--ink);padding:80px 0 32px;border-top:1px solid var(--line);}
+  .foot-grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:40px;padding-bottom:50px;}
+  .foot-brand p{color:var(--paper-dim);max-width:30ch;margin-top:14px;font-size:0.9rem;}
+  .foot-col h4{font-family:'Archivo Expanded',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--stone);margin-bottom:16px;}
+  .foot-col a, .foot-col p{display:block;font-size:0.9rem;color:var(--paper-dim);margin-bottom:10px;}
+  .foot-col a:hover{color:var(--teal);}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;
+    border-top:1px solid var(--line);font-size:0.78rem;color:var(--stone);}
+
+  @media (max-width:900px){
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  [data-i18n-ru]{display:none;}
+  [data-lang="ru"] [data-i18n-ru]{display:revert;}
+  [data-lang="ru"] [data-i18n-uz]{display:none;}
+</style>
+
+<div id="loader"><div class="loader-mark">NOKTA</div><div class="loader-bar"></div></div>
+<div id="cursor"></div>
+<div id="progress"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="site">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">NOKTA<span class="dot">.</span></a>
+    <nav class="links">
+      <a href="#story" data-i18n-uz>Tarix</a><a href="#story" data-i18n-ru>История</a>
+      <a href="#rooms" data-i18n-uz>Xonalar</a><a href="#rooms" data-i18n-ru>Номера</a>
+      <a href="#experience" data-i18n-uz>Tajriba</a><a href="#experience" data-i18n-ru>Впечатления</a>
+      <a href="#gallery" data-i18n-uz>Galereya</a><a href="#gallery" data-i18n-ru>Галерея</a>
+      <a href="#location" data-i18n-uz>Joylashuv</a><a href="#location" data-i18n-ru>Локация</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button data-lang-btn="uz" class="active">UZ</button>
+        <button data-lang-btn="ru">RU</button>
+      </div>
+      <a href="#book" class="btn btn-outline magnetic">
+        <span data-i18n-uz>Bron qilish</span><span data-i18n-ru>Забронировать</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff6b35"/>
+          <stop offset="35%" stop-color="#d9481a"/>
+          <stop offset="65%" stop-color="#132420"/>
+          <stop offset="100%" stop-color="#0a1612"/>
+        </linearGradient>
+        <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2ec4b6"/>
+          <stop offset="100%" stop-color="#0a1612"/>
+        </linearGradient>
+        <linearGradient id="cliffGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a2e26"/>
+          <stop offset="100%" stop-color="#050b09"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#skyGrad)"/>
+      <circle cx="1180" cy="330" r="120" fill="#ffd8a8" opacity="0.9"/>
+      <circle cx="1180" cy="330" r="120" fill="#ff6b35" opacity="0.35"/>
+      <path d="M0,620 L220,430 L400,560 L620,380 L860,600 L1080,420 L1300,610 L1600,470 L1600,1000 L0,1000 Z" fill="url(#cliffGrad)"/>
+      <path d="M0,650 L1600,520 L1600,1000 L0,1000 Z" fill="url(#waterGrad)"/>
+      <path d="M0,680 Q400,640 800,680 T1600,660" stroke="#f5f1e6" stroke-opacity="0.12" stroke-width="2" fill="none"/>
+      <path d="M0,730 Q400,700 800,735 T1600,715" stroke="#f5f1e6" stroke-opacity="0.08" stroke-width="2" fill="none"/>
+    </svg>
+    <div class="veil"></div>
+  </div>
+
+  <div class="hero-content wrap">
+    <div class="hero-top-row">
+      <span class="eyebrow"><span data-i18n-uz>Charvoq ko'li &middot; Choʻqmoq qoyasi</span><span data-i18n-ru>Озеро Чарвак &middot; Скала Чукмок</span></span>
+      <span class="hero-loc" data-i18n-uz>41.6209&deg; N, 70.0783&deg; E<br>Toshkentdan 90 daqiqa</span>
+      <span class="hero-loc" data-i18n-ru>41.6209&deg; с.ш., 70.0783&deg; в.д.<br>90 минут от Ташкента</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line" data-i18n-uz><span>QOYA</span></span>
+      <span class="line" data-i18n-uz><span>USTIDAGI</span></span>
+      <span class="line" data-i18n-uz><span>SUKUNAT.</span></span>
+      <span class="line" data-i18n-ru><span>ТИШИНА</span></span>
+      <span class="line" data-i18n-ru><span>НАД</span></span>
+      <span class="line" data-i18n-ru><span>ВОДОЙ.</span></span>
+    </h1>
+
+    <div class="hero-sub">
+      <p class="hero-tagline">
+        <span data-i18n-uz>Choʻqmoq qoyasining tepasida, Charvoq koʻli ustida &mdash; 18 ta uy-joy, bitta manzara.</span>
+        <span data-i18n-ru>На вершине скалы Чукмок, над водами Чарвака &mdash; 18 резиденций, один вид.</span>
+      </p>
+      <div class="scroll-cue"><span data-i18n-uz>Pastga</span><span data-i18n-ru>Вниз</span><div class="line-anim"></div></div>
+    </div>
+  </div>
+
+  <div class="booking-bar wrap" id="book" style="max-width:1400px;margin:0 auto;padding:0;">
+    <div class="field">
+      <label data-i18n-uz>Kirish</label><label data-i18n-ru>Заезд</label>
+      <input type="date" value="2026-09-12">
+    </div>
+    <div class="field">
+      <label data-i18n-uz>Chiqish</label><label data-i18n-ru>Выезд</label>
+      <input type="date" value="2026-09-15">
+    </div>
+    <div class="field">
+      <label data-i18n-uz>Mehmonlar</label><label data-i18n-ru>Гости</label>
+      <select>
+        <option data-i18n-uz>2 kattalar</option><option data-i18n-ru>2 взрослых</option>
+      </select>
+    </div>
+    <div class="field">
+      <label data-i18n-uz>Uy-joy turi</label><label data-i18n-ru>Тип резиденции</label>
+      <select>
+        <option data-i18n-uz>Istalgan</option><option data-i18n-ru>Любой</option>
+      </select>
+    </div>
+    <div class="booking-cta">
+      <button type="button" onclick="alert('Demo: PMS yoki kanal menejeriga ulang / Подключите к своей PMS или каналу бронирования')">
+        <span data-i18n-uz>Mavjudlikni tekshirish</span><span data-i18n-ru>Проверить наличие</span>
+        <span class="arrow">&rarr;</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INTRO ===================== -->
+<section class="intro pad" id="story">
+  <div class="intro-marquee">
+    <div class="track">
+      <span data-i18n-uz>QOYA</span><span data-i18n-ru>СКАЛА</span>
+      <span class="accent">&mdash;</span>
+      <span data-i18n-uz>SUV</span><span data-i18n-ru>ВОДА</span>
+      <span class="accent">&mdash;</span>
+      <span data-i18n-uz>SUKUNAT</span><span data-i18n-ru>ТИШИНА</span>
+      <span class="accent">&mdash;</span>
+      <span data-i18n-uz>NOKTA</span><span data-i18n-ru>NOKTA</span>
+      <span class="accent">&mdash;</span>
+      <span data-i18n-uz>QOYA</span><span data-i18n-ru>СКАЛА</span>
+      <span class="accent">&mdash;</span>
+      <span data-i18n-uz>SUV</span><span data-i18n-ru>ВОДА</span>
+      <span class="accent">&mdash;</span>
+      <span data-i18n-uz>SUKUNAT</span><span data-i18n-ru>ТИШИНА</span>
+      <span class="accent">&mdash;</span>
+      <span data-i18n-uz>NOKTA</span><span data-i18n-ru>NOKTA</span>
+      <span class="accent">&mdash;</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="intro-grid reveal">
+      <h2 class="intro-huge">
+        <span data-i18n-uz>2022-yilda qoyaning ustiga <em>qurilgan.</em></span>
+        <span data-i18n-ru>Построен на вершине скалы <em>в 2022 году.</em></span>
+      </h2>
+      <div class="intro-copy">
+        <p data-i18n-uz>Nokta &mdash; "nuqta" degani. Bu yerga kelib, shunchaki toʻxtaysiz. Meʼmor Choʻqmoq qoyasining tabiiy relyefini buzmasdan, 18 ta alohida uy-joyni qoyaga "yopishtirib" qurdi &mdash; har biri koʻlga oʻz burchagidan qaraydi.</p>
+        <p data-i18n-ru>Nokta означает «точка». Место, где просто останавливаешься. Архитектор вписал 18 отдельных резиденций в естественный рельеф скалы Чукмок, не нарушив его — каждая смотрит на озеро под своим углом.</p>
+      </div>
+    </div>
+    <div class="intro-stats reveal">
+      <div class="stat"><b>18</b><span data-i18n-uz>Uy-joylar</span><span data-i18n-ru>Резиденций</span></div>
+      <div class="stat"><b>230<span style="font-size:1.4rem;">m</span></b><span data-i18n-uz>Koʻl ustidan</span><span data-i18n-ru>Над озером</span></div>
+      <div class="stat"><b>4.9</b><span data-i18n-uz>Reyting</span><span data-i18n-ru>Рейтинг</span></div>
+      <div class="stat"><b>90<span style="font-size:1.4rem;">min</span></b><span data-i18n-uz>Toshkentdan</span><span data-i18n-ru>От Ташкента</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROOMS: horizontal pin scroll ===================== -->
+<section class="rooms-pin" id="rooms">
+  <div class="rooms-sticky">
+    <div class="wrap rooms-head reveal">
+      <span class="eyebrow"><span data-i18n-uz>01 &mdash; Uy-joylar</span><span data-i18n-ru>01 &mdash; Резиденции</span></span>
+    </div>
+
+    <div class="rooms-track" id="roomsTrack">
+      <div class="room-panel">
+        <div class="room-visual">
+          <span class="idx">01 / 04</span>
+          <svg viewBox="0 0 500 625" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="r1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2ec4b6"/><stop offset="100%" stop-color="#0a1612"/>
+            </linearGradient></defs>
+            <rect width="500" height="625" fill="url(#r1)"/>
+            <rect x="60" y="380" width="380" height="180" rx="4" fill="#0a1612" opacity="0.5"/>
+            <rect x="90" y="410" width="120" height="90" rx="2" fill="#f5f1e6" opacity="0.85"/>
+            <circle cx="380" cy="120" r="60" fill="#ffd8a8" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="room-info">
+          <h3 data-i18n-uz>Qoya Studiyasi</h3><h3 data-i18n-ru>Студия «Скала»</h3>
+          <p data-i18n-uz>Koʻlga qaragan ochiq studiya, tosh devor va shisha old tomon bilan.</p>
+          <p data-i18n-ru>Открытая студия с видом на озеро, каменной стеной и стеклянным фасадом.</p>
+          <div class="room-meta">
+            <span data-i18n-uz>Maydon<b>32 m&sup2;</b></span><span data-i18n-ru>Площадь<b>32 м&sup2;</b></span>
+            <span data-i18n-uz>Mehmonlar<b>2</b></span><span data-i18n-ru>Гостей<b>2</b></span>
+            <span data-i18n-uz>Yotoq<b>King</b></span><span data-i18n-ru>Кровать<b>King</b></span>
+          </div>
+          <div class="room-price">1 480 000 <small data-i18n-uz>UZS / kecha</small><small data-i18n-ru>UZS / ночь</small></div>
+          <a href="#" class="btn btn-outline magnetic"><span data-i18n-uz>Batafsil</span><span data-i18n-ru>Подробнее</span></a>
+        </div>
+      </div>
+
+      <div class="room-panel">
+        <div class="room-visual">
+          <span class="idx">02 / 04</span>
+          <svg viewBox="0 0 500 625" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="r2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff6b35"/><stop offset="100%" stop-color="#0a1612"/>
+            </linearGradient></defs>
+            <rect width="500" height="625" fill="url(#r2)"/>
+            <rect x="40" y="60" width="420" height="260" rx="4" fill="#0a1612" opacity="0.4"/>
+            <circle cx="250" cy="480" r="90" fill="#2ec4b6" opacity="0.4"/>
+            <rect x="180" y="430" width="140" height="100" rx="2" fill="#f5f1e6" opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="room-info">
+          <h3 data-i18n-uz>Yon Bayt</h3><h3 data-i18n-ru>Ярус «Бейт»</h3>
+          <p data-i18n-uz>Ikki qavatli uy-joy, xususiy terrasa va isitiladigan chuqur hovuz bilan.</p>
+          <p data-i18n-ru>Двухуровневая резиденция с частной террасой и подогреваемой купелью.</p>
+          <div class="room-meta">
+            <span data-i18n-uz>Maydon<b>54 m&sup2;</b></span><span data-i18n-ru>Площадь<b>54 м&sup2;</b></span>
+            <span data-i18n-uz>Mehmonlar<b>3</b></span><span data-i18n-ru>Гостей<b>3</b></span>
+            <span data-i18n-uz>Yotoq<b>King + Sofa</b></span><span data-i18n-ru>Кровать<b>King + диван</b></span>
+          </div>
+          <div class="room-price">2 260 000 <small data-i18n-uz>UZS / kecha</small><small data-i18n-ru>UZS / ночь</small></div>
+          <a href="#" class="btn btn-outline magnetic"><span data-i18n-uz>Batafsil</span><span data-i18n-ru>Подробнее</span></a>
+        </div>
+      </div>
+
+      <div class="room-panel">
+        <div class="room-visual">
+          <span class="idx">03 / 04</span>
+          <svg viewBox="0 0 500 625" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c9a876"/><stop offset="100%" stop-color="#0a1612"/>
+            </linearGradient></defs>
+            <rect width="500" height="625" fill="url(#r3)"/>
+            <path d="M0,420 L500,340 L500,625 L0,625 Z" fill="#132420" opacity="0.7"/>
+            <rect x="150" y="440" width="200" height="120" rx="2" fill="#f5f1e6" opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="room-info">
+          <h3 data-i18n-uz>Qirra Villasi</h3><h3 data-i18n-ru>Вилла «Кромка»</h3>
+          <p data-i18n-uz>Qoyaning eng chekka nuqtasida, 270&deg; panoramali koʻl manzarasi.</p>
+          <p data-i18n-ru>На самой кромке скалы, панорама озера на 270&deg;.</p>
+          <div class="room-meta">
+            <span data-i18n-uz>Maydon<b>78 m&sup2;</b></span><span data-i18n-ru>Площадь<b>78 м&sup2;</b></span>
+            <span data-i18n-uz>Mehmonlar<b>4</b></span><span data-i18n-ru>Гостей<b>4</b></span>
+            <span data-i18n-uz>Yotoq<b>2&times; King</b></span><span data-i18n-ru>Кровать<b>2&times; King</b></span>
+          </div>
+          <div class="room-price">3 640 000 <small data-i18n-uz>UZS / kecha</small><small data-i18n-ru>UZS / ночь</small></div>
+          <a href="#" class="btn btn-outline magnetic"><span data-i18n-uz>Batafsil</span><span data-i18n-ru>Подробнее</span></a>
+        </div>
+      </div>
+
+      <div class="room-panel">
+        <div class="room-visual">
+          <span class="idx">04 / 04</span>
+          <svg viewBox="0 0 500 625" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="r4" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#2ec4b6"/><stop offset="100%" stop-color="#ff6b35"/>
+            </linearGradient></defs>
+            <rect width="500" height="625" fill="#0a1612"/>
+            <rect x="0" y="0" width="500" height="625" fill="url(#r4)" opacity="0.25"/>
+            <circle cx="250" cy="220" r="140" fill="none" stroke="#f5f1e6" stroke-opacity="0.3" stroke-width="2"/>
+            <rect x="120" y="420" width="260" height="140" rx="3" fill="#0a1612" opacity="0.55"/>
+          </svg>
+        </div>
+        <div class="room-info">
+          <h3 data-i18n-uz>Nokta Penthauzi</h3><h3 data-i18n-ru>Пентхаус «Nokta»</h3>
+          <p data-i18n-uz>Butun qoyaning eng yuqori nuqtasi &mdash; xususiy oshxona, sauna va yulduzli osmon uchun ochiq tom.</p>
+          <p data-i18n-ru>Наивысшая точка всей скалы &mdash; частная кухня, сауна и открытая крыша для звёздного неба.</p>
+          <div class="room-meta">
+            <span data-i18n-uz>Maydon<b>128 m&sup2;</b></span><span data-i18n-ru>Площадь<b>128 м&sup2;</b></span>
+            <span data-i18n-uz>Mehmonlar<b>6</b></span><span data-i18n-ru>Гостей<b>6</b></span>
+            <span data-i18n-uz>Yotoq<b>3&times; King</b></span><span data-i18n-ru>Кровать<b>3&times; King</b></span>
+          </div>
+          <div class="room-price">6 900 000 <small data-i18n-uz>UZS / kecha</small><small data-i18n-ru>UZS / ночь</small></div>
+          <a href="#" class="btn btn-solid magnetic"><span data-i18n-uz>Batafsil</span><span data-i18n-ru>Подробнее</span><span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rooms-progress wrap" style="max-width:1400px;margin:40px auto 0;"><div class="fill" id="roomsFill"></div></div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="exp-hero" id="experience">
+  <div class="bgsvg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="expg" cx="50%" cy="40%" r="70%">
+        <stop offset="0%" stop-color="#1a8f84"/><stop offset="100%" stop-color="#0a1612"/>
+      </radialGradient></defs>
+      <rect width="1600" height="900" fill="url(#expg)"/>
+      <circle cx="800" cy="450" r="380" fill="none" stroke="#f5f1e6" stroke-opacity="0.06" stroke-width="1"/>
+      <circle cx="800" cy="450" r="280" fill="none" stroke="#f5f1e6" stroke-opacity="0.08" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="exp-floating reveal-scale">
+    <span class="eyebrow" data-i18n-uz>02 &mdash; Tajriba</span>
+    <span class="eyebrow" data-i18n-ru>02 &mdash; Впечатления</span>
+    <h2><span data-i18n-uz>HAR BIR <em>DAQIQA</em><br>AHAMIYATLI.</span>
+        <span data-i18n-ru>КАЖДОЕ <em>МГНОВЕНИЕ</em><br>ИМЕЕТ ЗНАЧЕНИЕ.</span></h2>
+  </div>
+</section>
+
+<div class="exp-strip">
+  <div class="exp-card reveal">
+    <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#132420"/>
+      <rect y="380" width="400" height="153" fill="#2ec4b6" opacity="0.55"/>
+      <circle cx="320" cy="90" r="50" fill="#ffd8a8" opacity="0.8"/></svg>
+    <div class="exp-card-label"><span class="eyebrow" data-i18n-uz>Cho'milish hovuzi</span><span class="eyebrow" data-i18n-ru>Инфинити-бассейн</span>
+      <h4 data-i18n-uz>Koʻl bilan tutashgan chegara.</h4><h4 data-i18n-ru>Граница, слитая с озером.</h4></div>
+  </div>
+  <div class="exp-card reveal">
+    <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#0a1612"/>
+      <rect x="60" y="60" width="280" height="413" fill="#c9a876" opacity="0.2"/>
+      <rect x="140" y="200" width="120" height="200" fill="#f5f1e6" opacity="0.6"/></svg>
+    <div class="exp-card-label"><span class="eyebrow" data-i18n-uz>Tosh Spa</span><span class="eyebrow" data-i18n-ru>Каменное СПА</span>
+      <h4 data-i18n-uz>Qoya ichiga oʻyilgan.</h4><h4 data-i18n-ru>Высечено внутри скалы.</h4></div>
+  </div>
+  <div class="exp-card reveal">
+    <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#1a2e26"/>
+      <path d="M0,300 L400,180 L400,533 L0,533 Z" fill="#ff6b35" opacity="0.35"/></svg>
+    <div class="exp-card-label"><span class="eyebrow" data-i18n-uz>Tom Restorani</span><span class="eyebrow" data-i18n-ru>Ресторан на крыше</span>
+      <h4 data-i18n-uz>Quyosh botishi bilan kechki ovqat.</h4><h4 data-i18n-ru>Ужин на фоне заката.</h4></div>
+  </div>
+  <div class="exp-card reveal">
+    <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#132420"/>
+      <circle cx="200" cy="150" r="80" fill="#f5f1e6" opacity="0.15"/>
+      <rect y="350" width="400" height="183" fill="#0a1612" opacity="0.6"/></svg>
+    <div class="exp-card-label"><span class="eyebrow" data-i18n-uz>Sahar Yogasi</span><span class="eyebrow" data-i18n-ru>Утренняя йога</span>
+      <h4 data-i18n-uz>Tumandan chiqqan platforma.</h4><h4 data-i18n-ru>Платформа над туманом.</h4></div>
+  </div>
+  <div class="exp-card reveal">
+    <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#0a1612"/>
+      <rect x="0" y="0" width="400" height="533" fill="#2ec4b6" opacity="0.12"/>
+      <circle cx="200" cy="266" r="150" fill="none" stroke="#f5f1e6" stroke-opacity="0.2" stroke-width="2"/></svg>
+    <div class="exp-card-label"><span class="eyebrow" data-i18n-uz>Tungi qayiq sayri</span><span class="eyebrow" data-i18n-ru>Ночная прогулка на лодке</span>
+      <h4 data-i18n-uz>Yulduzlar ostida sokin suv.</h4><h4 data-i18n-ru>Тихая вода под звёздами.</h4></div>
+  </div>
+</div>
+
+<!-- ===================== DINING ===================== -->
+<section class="dining pad" id="dining">
+  <div class="wrap">
+    <div class="dining-grid">
+      <div class="dining-photo-a reveal">
+        <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#c9a876"/>
+          <circle cx="200" cy="180" r="90" fill="#f5f1e6" opacity="0.5"/>
+          <rect y="350" width="400" height="183" fill="#0a1612" opacity="0.15"/></svg>
+      </div>
+      <div class="dining-copy reveal">
+        <span class="eyebrow" data-i18n-uz>03 &mdash; Restoran</span><span class="eyebrow" data-i18n-ru>03 &mdash; Ресторан</span>
+        <h2><span data-i18n-uz>Qoya Oshxonasi</span><span data-i18n-ru>Кухня «Скала»</span></h2>
+        <p data-i18n-uz>12 stol, koʻlga qaragan ochiq oshxona. Taomnoma har hafta koʻldan tutilgan baliq va togʻ etaklaridan yigʻilgan yashilliklar bilan yangilanadi.</p>
+        <p data-i18n-ru>12 столов, открытая кухня с видом на озеро. Меню обновляется еженедельно &mdash; рыба из озера и зелень с предгорий.</p>
+        <div class="dining-facts">
+          <div><span data-i18n-uz>Maxsus taom</span><span data-i18n-ru>Фирменное блюдо</span><span data-i18n-uz>Koʻl forellisi, olov ustida</span><span data-i18n-ru>Озёрная форель на огне</span></div>
+          <div><span data-i18n-uz>Nonushta</span><span data-i18n-ru>Завтрак</span><span>7:00 &ndash; 11:00</span></div>
+          <div><span data-i18n-uz>Kechki ovqat</span><span data-i18n-ru>Ужин</span><span>19:00 &ndash; 23:00</span></div>
+          <div><span data-i18n-uz>Joylar</span><span data-i18n-ru>Мест</span><span data-i18n-uz>12 stol, tom terrasasi</span><span data-i18n-ru>12 столов, крыша-терраса</span></div>
+        </div>
+      </div>
+      <div class="dining-photo-b reveal">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#1a8f84"/>
+          <path d="M0,140 L320,80 L320,240 L0,240 Z" fill="#0a1612" opacity="0.4"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AMENITIES ===================== -->
+<section class="amenities pad">
+  <div class="wrap">
+    <span class="eyebrow reveal" data-i18n-uz>04 &mdash; Qulayliklar</span>
+    <span class="eyebrow reveal" data-i18n-ru>04 &mdash; Удобства</span>
+    <div class="am-grid reveal">
+      <div class="am-cell am-1"><div class="icon">&#127958;</div><div><h5 data-i18n-uz>Infinity hovuz</h5><h5 data-i18n-ru>Инфинити-бассейн</h5><span class="small" data-i18n-uz>24 soat</span><span class="small" data-i18n-ru>Круглосуточно</span></div></div>
+      <div class="am-cell am-2"><div class="icon">&#9975;</div><div><h5 data-i18n-uz>Vertolyot maydonchasi</h5><h5 data-i18n-ru>Вертолётная площадка</h5></div></div>
+      <div class="am-cell am-3"><div class="icon">&#128723;</div><div><h5 data-i18n-uz>Qayiq prichali</h5><h5 data-i18n-ru>Причал для лодок</h5></div></div>
+      <div class="am-cell am-4"><div class="icon">&#128421;</div><div><h5 data-i18n-uz>Tosh sauna</h5><h5 data-i18n-ru>Каменная сауна</h5><span class="small" data-i18n-uz>Qoya ichida</span><span class="small" data-i18n-ru>Внутри скалы</span></div></div>
+      <div class="am-cell am-5"><div class="icon">&#127864;</div><div><h5 data-i18n-uz>Sharob poʻgʻonasi</h5><h5 data-i18n-ru>Винный погреб</h5></div></div>
+      <div class="am-cell am-6"><div class="icon">&#128663;</div><div><h5 data-i18n-uz>Transfer xizmati</h5><h5 data-i18n-ru>Трансфер</h5></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="gallery pad" id="gallery">
+  <div class="wrap">
+    <div class="gallery-head reveal">
+      <h2><span data-i18n-uz>Qoyaning har burchagi.</span><span data-i18n-ru>Каждый угол скалы.</span></h2>
+      <div class="g-filters">
+        <button class="active" data-filter="all" data-i18n-uz>Barchasi</button><button class="active" data-filter="all" data-i18n-ru>Все</button>
+        <button data-filter="rooms" data-i18n-uz>Uy-joylar</button><button data-filter="rooms" data-i18n-ru>Резиденции</button>
+        <button data-filter="water" data-i18n-uz>Koʻl</button><button data-filter="water" data-i18n-ru>Озеро</button>
+        <button data-filter="dining" data-i18n-uz>Oshxona</button><button data-filter="dining" data-i18n-ru>Кухня</button>
+      </div>
+    </div>
+    <div class="g-wall reveal" id="wall">
+      <div class="g-tile gt-a" data-cat="water"><svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#2ec4b6"/><rect y="120" width="300" height="80" fill="#0a1612" opacity="0.3"/></svg></div>
+      <div class="g-tile gt-b" data-cat="rooms"><svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="100" fill="#c9a876"/></svg></div>
+      <div class="g-tile gt-c" data-cat="dining"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#ff6b35"/><circle cx="100" cy="70" r="40" fill="#f5f1e6" opacity="0.4"/></svg></div>
+      <div class="g-tile gt-d" data-cat="water"><svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="100" fill="#1a8f84"/></svg></div>
+      <div class="g-tile gt-e" data-cat="rooms"><svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="100" fill="#132420"/><rect x="40" y="20" width="120" height="60" fill="#f5f1e6" opacity="0.3"/></svg></div>
+      <div class="g-tile gt-b" data-cat="dining"><svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="100" fill="#d9481a"/></svg></div>
+      <div class="g-tile gt-c" data-cat="water"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#0a1612"/><circle cx="100" cy="100" r="70" fill="#2ec4b6" opacity="0.4"/></svg></div>
+      <div class="g-tile gt-a" data-cat="rooms"><svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#132420"/><rect x="60" y="40" width="180" height="120" fill="#c9a876" opacity="0.3"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">&times; <span data-i18n-uz>Yopish</span><span data-i18n-ru>Закрыть</span></button>
+  <svg id="lbSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+
+<!-- ===================== REVIEWS ===================== -->
+<section class="reviews pad">
+  <div class="wrap">
+    <div class="reviews-top reveal">
+      <div class="rating-big">4.9</div>
+      <div>
+        <span class="eyebrow" data-i18n-uz>174 ta tasdiqlangan sharh</span>
+        <span class="eyebrow" data-i18n-ru>174 подтверждённых отзыва</span>
+      </div>
+    </div>
+    <div class="review-track reveal">
+      <div class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-quote" data-i18n-uz>"Tongda uygʻonib, derazadan koʻlni koʻrganimda vaqt toʻxtab qolgandek boʻldi."</p>
+        <p class="review-quote" data-i18n-ru>"Когда я проснулась и увидела озеро из окна, время будто остановилось."</p>
+        <div class="review-who"><b data-i18n-uz>Dilnoza R.</b><b data-i18n-ru>Дильноза Р.</b><span>Toshkent</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-quote" data-i18n-uz>"Qirra Villasidagi 270 daraja manzara har qanday narxga arziydi."</p>
+        <p class="review-quote" data-i18n-ru>"Панорама на 270 градусов из виллы «Кромка» стоит каждого сума."</p>
+        <div class="review-who"><b>Aziz K.</b><span>Samarqand</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-quote" data-i18n-uz>"Tom restoranidagi quyosh botishi &mdash; hayotimdagi eng yaxshi kechki ovqat."</p>
+        <p class="review-quote" data-i18n-ru>"Закат на крыше-ресторане &mdash; лучший ужин в моей жизни."</p>
+        <div class="review-who"><b>Elyor M.</b><span>Buxoro</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOCATION ===================== -->
+<section class="location" id="location">
+  <div class="bgsvg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="locg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#132420"/><stop offset="100%" stop-color="#0a1612"/>
+      </linearGradient></defs>
+      <rect width="1600" height="900" fill="url(#locg)"/>
+      <path d="M0,600 L300,500 L600,620 L900,480 L1200,600 L1600,520 L1600,900 L0,900 Z" fill="#050b09"/>
+      <path d="M0,650 L1600,560 L1600,900 L0,900 Z" fill="#1a8f84" opacity="0.4"/>
+      <circle cx="900" cy="480" r="6" fill="#ff6b35"/>
+      <circle cx="900" cy="480" r="16" fill="none" stroke="#ff6b35" stroke-width="2" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="location-content wrap">
+    <div class="loc-inner">
+      <h2><span data-i18n-uz>Qoyani toping.</span><span data-i18n-ru>Найдите скалу.</span></h2>
+      <div class="loc-list">
+        <div class="loc-item"><b data-i18n-uz>Toshkent shahri</b><b data-i18n-ru>Город Ташкент</b><span data-i18n-uz>90 daqiqa</span><span data-i18n-ru>90 минут</span></div>
+        <div class="loc-item"><b data-i18n-uz>Xumson qishlogʻi</b><b data-i18n-ru>Посёлок Хумсан</b><span data-i18n-uz>12 daqiqa</span><span data-i18n-ru>12 минут</span></div>
+        <div class="loc-item"><b data-i18n-uz>Chorvoq googaz</b><b data-i18n-ru>Чарвакская плотина</b><span data-i18n-uz>20 daqiqa</span><span data-i18n-ru>20 минут</span></div>
+        <div class="loc-item"><b data-i18n-uz>Beldersoy chang'i kurorti</b><b data-i18n-ru>Курорт Бельдерсай</b><span data-i18n-uz>35 daqiqa</span><span data-i18n-ru>35 минут</span></div>
+        <div class="loc-item"><b data-i18n-uz>Toshkent aeroporti</b><b data-i18n-ru>Аэропорт Ташкента</b><span data-i18n-uz>105 daqiqa</span><span data-i18n-ru>105 минут</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="final-cta">
+  <div class="bgsvg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="ctag" cx="50%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#1a8f84"/><stop offset="60%" stop-color="#0a1612"/><stop offset="100%" stop-color="#050b09"/>
+      </radialGradient></defs>
+      <rect width="1600" height="900" fill="url(#ctag)"/>
+    </svg>
+  </div>
+  <div class="final-cta-content wrap">
+    <span class="eyebrow" style="justify-content:center;" data-i18n-uz>Bandlash</span>
+    <span class="eyebrow" style="justify-content:center;" data-i18n-ru>Бронирование</span>
+    <h2><span data-i18n-uz>SIZNING <em>NOKTA</em>NGIZ<br>SIZNI KUTMOQDA.</span>
+        <span data-i18n-ru>ВАША <em>ТОЧКА</em><br>УЖЕ ЖДЁТ.</span></h2>
+    <p data-i18n-uz>18 ta uy-joy, qoyaning tepasida. Toʻgʻridan-toʻgʻri bron qiling &mdash; vositachisiz.</p>
+    <p data-i18n-ru>18 резиденций на вершине скалы. Бронируйте напрямую &mdash; без посредников.</p>
+    <a href="#book" class="btn btn-solid magnetic"><span data-i18n-uz>Mavjudlikni tekshirish</span><span data-i18n-ru>Проверить наличие</span><span class="arrow">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand" style="mix-blend-mode:normal;">NOKTA<span class="dot">.</span></a>
+        <p data-i18n-uz>Choʻqmoq qoyasida, Charvoq koʻli ustida joylashgan 18 xonali uy-joylar majmuasi.</p>
+        <p data-i18n-ru>Комплекс из 18 резиденций на скале Чукмок, над водами Чарвака.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n-uz>Sahifalar</h4><h4 data-i18n-ru>Разделы</h4>
+        <a href="#story" data-i18n-uz>Tarix</a><a href="#story" data-i18n-ru>История</a>
+        <a href="#rooms" data-i18n-uz>Xonalar</a><a href="#rooms" data-i18n-ru>Номера</a>
+        <a href="#experience" data-i18n-uz>Tajriba</a><a href="#experience" data-i18n-ru>Впечатления</a>
+        <a href="#gallery" data-i18n-uz>Galereya</a><a href="#gallery" data-i18n-ru>Галерея</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n-uz>Aloqa</h4><h4 data-i18n-ru>Контакты</h4>
+        <p data-i18n-uz>Choʻqmoq qoyasi, Xumson, Boʻstonliq tumani</p>
+        <p data-i18n-ru>Скала Чукмок, Хумсан, Бостанлыкский район</p>
+        <a href="tel:+998712005588">+998 71 200 55 88</a>
+        <a href="mailto:stay@nokta.house">stay@nokta.house</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n-uz>Ijtimoiy tarmoqlar</h4><h4 data-i18n-ru>Соцсети</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Telegram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n-uz>&copy; 2026 Nokta. Barcha huquqlar himoyalangan.</span>
+      <span data-i18n-ru>&copy; 2026 Nokta. Все права защищены.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------------- loader ----------------
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('done'), 1500);
+  });
+
+  // ---------------- language toggle ----------------
+  const langBtns = document.querySelectorAll('[data-lang-btn]');
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.langBtn;
+      document.documentElement.setAttribute('data-lang', lang);
+      langBtns.forEach(b => b.classList.toggle('active', b.dataset.langBtn === lang));
+    });
+  });
+
+  // ---------------- custom cursor ----------------
+  const cursor = document.getElementById('cursor');
+  const hasFinePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (hasFinePointer) {
+    window.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .g-tile').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+    });
+  }
+
+  // ---------------- magnetic buttons ----------------
+  if (hasFinePointer && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll('.magnetic').forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width/2;
+        const y = e.clientY - r.top - r.height/2;
+        el.style.transform = `translate(${x*0.25}px, ${y*0.35}px)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  // ---------------- scroll progress ----------------
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = pct + '%';
+  }, {passive:true});
+
+  // ---------------- reveal on scroll ----------------
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal, .reveal-scale').forEach(el => io.observe(el));
+
+  // ---------------- rooms horizontal pin-scroll ----------------
+  const roomsPin = document.querySelector('.rooms-pin');
+  const roomsTrack = document.getElementById('roomsTrack');
+  const roomsFill = document.getElementById('roomsFill');
+  function updateRoomsScroll(){
+    const rect = roomsPin.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    if (total <= 0) return;
+    let progress = -rect.top / total;
+    progress = Math.max(0, Math.min(1, progress));
+    const maxScroll = Math.max(0, roomsTrack.scrollWidth - roomsTrack.parentElement.clientWidth + 100);
+    roomsTrack.style.transform = `translateX(-${progress * maxScroll}px)`;
+    roomsFill.style.width = (progress * 100) + '%';
+  }
+  window.addEventListener('scroll', updateRoomsScroll, {passive:true});
+  window.addEventListener('resize', updateRoomsScroll);
+  updateRoomsScroll();
+
+  // ---------------- gallery filter ----------------
+  const gfilters = document.querySelectorAll('.g-filters button');
+  const gtiles = document.querySelectorAll('.g-tile');
+  gfilters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      gfilters.forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+      gtiles.forEach(t => t.classList.toggle('hide', f !== 'all' && t.dataset.cat !== f));
+    });
+  });
+
+  // ---------------- lightbox ----------------
+  const lb = document.getElementById('lightbox');
+  const lbSvg = document.getElementById('lbSvg');
+  gtiles.forEach(t => t.addEventListener('click', () => {
+    const inner = t.querySelector('svg').innerHTML;
+    const vb = t.querySelector('svg').getAttribute('viewBox');
+    lbSvg.setAttribute('viewBox', vb);
+    lbSvg.innerHTML = inner;
+    lb.classList.add('open');
+  }));
+  document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+
+</body>
+</html>

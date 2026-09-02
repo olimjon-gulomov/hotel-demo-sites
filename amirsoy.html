@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<title>Amirsoy Peak Lodge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Karla:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ink:#16211a;
+    --ink-soft:#3a4a3a;
+    --granite:#6b7369;
+    --granite-soft:#9aa196;
+    --snow:#f4f1e8;
+    --birch:#e8e2d4;
+    --line:#d8d2c0;
+    --ember:#a9622e;
+    --ember-soft:#c98452;
+    --card:#ffffff;
+    --shadow: 0 20px 60px -30px rgba(22,33,26,0.35);
+    --radius:2px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#eef0e9;
+      --ink-soft:#c7ccc2;
+      --granite:#9aa196;
+      --granite-soft:#6b7369;
+      --snow:#131a14;
+      --birch:#1c261c;
+      --line:#2a352a;
+      --ember:#d1804c;
+      --ember-soft:#a9622e;
+      --card:#182018;
+      --shadow: 0 20px 60px -30px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#eef0e9;
+    --ink-soft:#c7ccc2;
+    --granite:#9aa196;
+    --granite-soft:#6b7369;
+    --snow:#131a14;
+    --birch:#1c261c;
+    --line:#2a352a;
+    --ember:#d1804c;
+    --ember-soft:#a9622e;
+    --card:#182018;
+    --shadow: 0 20px 60px -30px rgba(0,0,0,0.6);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--snow);
+    color:var(--ink);
+    font-family:'Karla',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.01em; text-wrap:balance; margin:0;}
+  .accent-serif{font-family:'Fraunces',serif; font-optical-sizing:auto;}
+  a{color:inherit;}
+  img{max-width:100%;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 32px;}
+  section{padding:120px 0;}
+  @media (max-width:768px){ section{padding:72px 0;} .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:'Karla',sans-serif; text-transform:uppercase; letter-spacing:0.18em; font-size:12px; font-weight:600; color:var(--ember);
+  }
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 40px;
+    background:transparent;
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  nav.scrolled{
+    background:color-mix(in srgb, var(--snow) 92%, transparent);
+    backdrop-filter:blur(10px);
+    padding:14px 40px;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:18px; letter-spacing:0.02em;}
+  .logo svg{flex-shrink:0;}
+  .nav-links{display:flex; align-items:center; gap:36px;}
+  .nav-links a.navlink{font-size:13px; text-transform:uppercase; letter-spacing:0.1em; text-decoration:none; color:var(--ink-soft); transition:color .25s;}
+  .nav-links a.navlink:hover{color:var(--ember);}
+  .lang-toggle{display:flex; border:1px solid var(--line); border-radius:20px; overflow:hidden;}
+  .lang-toggle button{
+    background:none; border:none; padding:6px 14px; font-family:'Karla',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.05em; cursor:pointer; color:var(--ink-soft);
+  }
+  .lang-toggle button.active{background:var(--ink); color:var(--snow);}
+  .cta{
+    display:inline-block; background:var(--ember); color:#fff; text-decoration:none;
+    padding:11px 24px; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-weight:600;
+    border-radius:1px; transition:background .25s, transform .25s;
+  }
+  .cta:hover{background:var(--ink); }
+  .nav-right{display:flex; align-items:center; gap:20px;}
+  .menu-toggle{display:none;}
+  @media (max-width:900px){
+    .nav-links a.navlink{display:none;}
+    nav{padding:16px 20px;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative; padding-top:180px; padding-bottom:90px; overflow:hidden;
+    background:linear-gradient(180deg, var(--snow) 0%, var(--birch) 100%);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:60px; align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} .hero{padding-top:130px;} }
+  .hero h1{font-size:clamp(40px,6vw,72px); line-height:1.02; font-weight:600; margin:18px 0 22px;}
+  .hero p.lede{font-size:18px; line-height:1.6; color:var(--ink-soft); max-width:480px; margin-bottom:8px;}
+  .hero-loc{display:flex; gap:8px; align-items:center; font-size:13px; color:var(--granite); margin-top:18px; text-transform:uppercase; letter-spacing:0.08em;}
+
+  .mountain-art{position:relative; width:100%; aspect-ratio:1/1.05; border-radius:2px; overflow:hidden;}
+  .mountain-art svg{width:100%; height:100%; display:block;}
+
+  /* Booking widget */
+  .booking{
+    margin-top:56px; background:var(--card); border:1px solid var(--line); border-radius:2px;
+    display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:0; box-shadow:var(--shadow);
+  }
+  @media (max-width:820px){ .booking{grid-template-columns:1fr 1fr; } }
+  .bfield{padding:18px 22px; border-right:1px solid var(--line);}
+  .bfield:last-of-type{border-right:none;}
+  .bfield label{display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--granite); margin-bottom:6px;}
+  .bfield select, .bfield input{
+    border:none; background:none; font-family:'Karla',sans-serif; font-size:15px; color:var(--ink); width:100%; padding:0; font-weight:600;
+  }
+  .bfield input[type="date"]{font-weight:500;}
+  .booking .cta{border-radius:0; padding:0 34px; display:flex; align-items:center; justify-content:center;}
+  @media (max-width:820px){ .booking .cta{grid-column:1/-1; padding:16px; } .bfield{border-right:none; border-bottom:1px solid var(--line);} }
+
+  /* Reveal */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none;} html{scroll-behavior:auto;} }
+
+  /* Section headers */
+  .sec-head{max-width:640px; margin-bottom:56px;}
+  .sec-head h2{font-size:clamp(30px,4vw,44px); font-weight:600; margin-top:12px;}
+  .sec-head p{color:var(--ink-soft); font-size:16px; line-height:1.6; margin-top:16px;}
+
+  /* Rooms */
+  .rooms{background:var(--ink); color:var(--snow);}
+  .rooms .eyebrow{color:var(--ember-soft);}
+  .rooms .sec-head p{color:var(--granite-soft);}
+  .room-list{display:flex; flex-direction:column; gap:1px; background:var(--ink-soft);}
+  .room{
+    display:grid; grid-template-columns:0.9fr 1.3fr 0.7fr; gap:40px; align-items:center;
+    background:var(--ink); padding:44px 8px; transition:background .3s;
+  }
+  .room:hover{background:#1c261c;}
+  @media (max-width:900px){ .room{grid-template-columns:1fr; gap:18px; padding:32px 4px;} }
+  .room-visual{width:100%; aspect-ratio:16/10; border-radius:2px; overflow:hidden;}
+  .room-visual svg{width:100%; height:100%; display:block;}
+  .room-name{font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; margin-bottom:10px;}
+  .room-meta{display:flex; gap:16px; font-size:13px; color:var(--granite-soft); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px;}
+  .room-desc{color:var(--granite-soft); font-size:15px; line-height:1.6; max-width:420px;}
+  .room-price{text-align:right;}
+  .room-price .from{font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--granite-soft); display:block; margin-bottom:6px;}
+  .room-price .amt{font-family:'Fraunces',serif; font-size:26px; font-weight:500;}
+  .room-price .unit{font-size:13px; color:var(--granite-soft); display:block; margin-top:4px;}
+  @media (max-width:900px){ .room-price{text-align:left;} }
+
+  /* Amenities */
+  .amenities-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:900px){ .amenities-grid{grid-template-columns:repeat(2,1fr);} }
+  .amenity{background:var(--snow); padding:38px 28px;}
+  .amenity svg{margin-bottom:20px;}
+  .amenity h3{font-size:18px; font-weight:600; margin-bottom:10px;}
+  .amenity p{font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0;}
+
+  /* Dining */
+  .dining{background:var(--birch);}
+  .dining-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  @media (max-width:900px){ .dining-grid{grid-template-columns:1fr;} }
+  .dining-art{aspect-ratio:4/3; border-radius:2px; overflow:hidden;}
+  .dining-art svg{width:100%; height:100%; display:block;}
+  .dining-copy h2{font-size:clamp(28px,3.6vw,40px); margin:12px 0 18px;}
+  .dining-copy p{color:var(--ink-soft); line-height:1.7; font-size:16px; margin-bottom:14px;}
+  .dining-hours{display:flex; gap:28px; margin-top:24px; font-size:14px;}
+  .dining-hours div span{display:block;}
+  .dining-hours .label{text-transform:uppercase; letter-spacing:0.06em; color:var(--granite); font-size:11px; margin-bottom:4px;}
+
+  /* Reviews */
+  .reviews-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:32px;}
+  @media (max-width:900px){ .reviews-grid{grid-template-columns:1fr;} }
+  .review{background:var(--card); border:1px solid var(--line); padding:34px 30px; border-radius:2px;}
+  .review .stars{color:var(--ember); letter-spacing:2px; margin-bottom:16px; font-size:14px;}
+  .review p{font-size:15.5px; line-height:1.7; color:var(--ink); margin-bottom:20px; font-style:italic;}
+  .review .who{font-size:13px; color:var(--granite); text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* Location */
+  .location{background:var(--ink); color:var(--snow);}
+  .location .eyebrow{color:var(--ember-soft);}
+  .loc-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  @media (max-width:900px){ .loc-grid{grid-template-columns:1fr;} }
+  .loc-map{aspect-ratio:4/3; border-radius:2px; overflow:hidden;}
+  .loc-map svg{width:100%; height:100%; display:block;}
+  .loc-list{list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:16px;}
+  .loc-list li{display:flex; justify-content:space-between; border-bottom:1px solid var(--ink-soft); padding-bottom:14px; font-size:15px;}
+  .loc-list li .dist{color:var(--granite-soft); font-family:'Fraunces',serif;}
+
+  /* Closing CTA */
+  .closing{
+    background:linear-gradient(120deg, var(--ink) 0%, #24301f 100%); color:var(--snow); text-align:center; position:relative; overflow:hidden;
+  }
+  .closing h2{font-size:clamp(32px,5vw,54px); font-weight:600; max-width:760px; margin:0 auto 24px;}
+  .closing p{color:var(--granite-soft); font-size:17px; margin-bottom:36px;}
+
+  footer{background:#0f1710; color:var(--granite-soft); padding:64px 0 32px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px;}
+  @media (max-width:900px){ .foot-grid{grid-template-columns:1fr 1fr; } }
+  .foot-grid h4{color:var(--snow); font-size:13px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px; font-weight:600;}
+  .foot-grid p, .foot-grid a{font-size:14px; line-height:1.9; color:var(--granite-soft); text-decoration:none; display:block;}
+  .foot-grid a:hover{color:var(--ember-soft);}
+  .foot-bottom{border-top:1px solid #1e281a; padding-top:24px; display:flex; justify-content:space-between; font-size:12.5px; flex-wrap:wrap; gap:12px;}
+</style>
+
+<nav id="nav">
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M2 24L11 8L15 15L19 9L28 24H2Z" fill="currentColor"/></svg>
+    <span>AMIRSOY <span style="font-weight:400; opacity:.65;">PEAK LODGE</span></span>
+  </div>
+  <div class="nav-links">
+    <a class="navlink" href="#rooms" data-uz="Xonalar" data-ru="Номера">Xonalar</a>
+    <a class="navlink" href="#dining" data-uz="Restoran" data-ru="Ресторан">Restoran</a>
+    <a class="navlink" href="#amenities" data-uz="Imkoniyatlar" data-ru="Удобства">Imkoniyatlar</a>
+    <a class="navlink" href="#location" data-uz="Manzil" data-ru="Расположение">Manzil</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button id="btn-uz" class="active">UZ</button>
+      <button id="btn-ru">RU</button>
+    </div>
+    <a class="cta" href="#booking" data-uz="Bandlash" data-ru="Забронировать">Bandlash</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" data-uz="BOSTONLIQ TUMANI, TOSHKENT VILOYATI" data-ru="БОСТАНЛЫКСКИЙ РАЙОН, ТАШКЕНТСКАЯ ОБЛАСТЬ">BOSTONLIQ TUMANI, TOSHKENT VILOYATI</span>
+      <h1 data-uz="Cho'qqilar sukunatida joylashgan boshpana" data-ru="Приют в безмолвии горных вершин">Cho'qqilar sukunatida joylashgan boshpana</h1>
+      <p class="lede" data-uz="Amirsoy tog' kurortida, Chimyon tizmasining yuragida — ski-in/ski-out kirish, cho'qqilarga ochiladigan manzara va tog' havosidagi osoyishtalik." data-ru="На горном курорте Амирсой, в самом сердце Чимганского хребта — выход на трассу прямо из номера, панорама вершин и безмятежность высокогорного воздуха.">Amirsoy tog' kurortida, Chimyon tizmasining yuragida — ski-in/ski-out kirish, cho'qqilarga ochiladigan manzara va tog' havosidagi osoyishtalik.</p>
+      <div class="hero-loc">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span data-uz="Toshkentdan 55 km — vertolyot transferi 20 daqiqa" data-ru="55 км от Ташкента — трансфер на вертолёте 20 минут">Toshkentdan 55 km — vertolyot transferi 20 daqiqa</span>
+      </div>
+
+      <div class="booking" id="booking">
+        <div class="bfield">
+          <label data-uz="Kirish" data-ru="Заезд">Kirish</label>
+          <input type="date" value="2026-01-14">
+        </div>
+        <div class="bfield">
+          <label data-uz="Chiqish" data-ru="Выезд">Chiqish</label>
+          <input type="date" value="2026-01-18">
+        </div>
+        <div class="bfield">
+          <label data-uz="Mehmonlar / Xona" data-ru="Гости / Номер">Mehmonlar / Xona</label>
+          <select>
+            <option data-uz="2 mehmon — Larch Suite" data-ru="2 гостя — Larch Suite">2 mehmon — Larch Suite</option>
+            <option data-uz="2 mehmon — Granite Chalet" data-ru="2 гостя — Granite Chalet">2 mehmon — Granite Chalet</option>
+            <option data-uz="4 mehmon — Summit Residence" data-ru="4 гостя — Summit Residence">4 mehmon — Summit Residence</option>
+          </select>
+        </div>
+        <a class="cta" href="#rooms" data-uz="Qidirish" data-ru="Поиск">Qidirish</a>
+      </div>
+    </div>
+
+    <div class="mountain-art">
+      <svg viewBox="0 0 600 630" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2c3a2a"/>
+            <stop offset="55%" stop-color="#5c6f52"/>
+            <stop offset="100%" stop-color="#e8e2d4"/>
+          </linearGradient>
+          <linearGradient id="peak1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1b241a"/>
+            <stop offset="100%" stop-color="#3a4a3a"/>
+          </linearGradient>
+          <linearGradient id="peak2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2f3d2c"/>
+            <stop offset="100%" stop-color="#526149"/>
+          </linearGradient>
+          <linearGradient id="peak3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4a5a44"/>
+            <stop offset="100%" stop-color="#8b9a7f"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="630" fill="url(#sky)"/>
+        <circle cx="470" cy="110" r="46" fill="#f4e9d8" opacity="0.9"/>
+        <path d="M-10 470 L90 300 L150 380 L230 240 L310 400 L380 300 L470 430 L610 350 L610 630 L-10 630 Z" fill="url(#peak1)"/>
+        <path d="M-10 520 L120 360 L210 450 L300 330 L400 470 L500 380 L610 460 L610 630 L-10 630 Z" fill="url(#peak2)" opacity="0.92"/>
+        <path d="M-10 570 L160 430 L260 510 L360 400 L460 520 L610 440 L610 630 L-10 630 Z" fill="url(#peak3)" opacity="0.9"/>
+        <path d="M90 300 L150 380 L230 240 L310 400 L380 300" stroke="#f4f1e8" stroke-width="2" fill="none" opacity="0.55"/>
+        <g opacity="0.8" fill="#f4f1e8">
+          <path d="M225 245 l8 -14 l8 14 z"/>
+          <path d="M300 405 l7 -13 l7 13 z"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="rooms" class="rooms reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-uz="XONALAR VA SYUITALAR" data-ru="НОМЕРА И ЛЮКСЫ">XONALAR VA SYUITALAR</span>
+      <h2 data-uz="Yog'ochdan tarosh, tosh kabi bardosh" data-ru="Дерево ручной работы, стойкость камня">Yog'ochdan tarosh, tosh kabi bardosh</h2>
+      <p data-uz="Har bir syuita larch yog'ochi va mahalliy granit bilan qoplangan, katta panoramali oynalar orqali Chimyon tizmasi ko'rinadi." data-ru="Каждый люкс отделан лиственничным деревом и местным гранитом, панорамные окна открывают вид на Чимганский хребет.">Har bir syuita larch yog'ochi va mahalliy granit bilan qoplangan, katta panoramali oynalar orqali Chimyon tizmasi ko'rinadi.</p>
+    </div>
+
+    <div class="room-list">
+      <div class="room">
+        <div class="room-visual">
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="250" fill="#2a352a"/>
+            <path d="M0 180 L100 90 L180 160 L260 70 L400 170 L400 250 L0 250 Z" fill="#3a4a3a"/>
+            <rect x="30" y="120" width="90" height="70" fill="#e8e2d4" opacity="0.15"/>
+            <line x1="30" y1="120" x2="120" y2="120" stroke="#a9622e" stroke-width="2" opacity="0.7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="room-name" data-uz="Larch Suite" data-ru="Larch Suite">Larch Suite</div>
+          <div class="room-meta"><span>42 m²</span><span data-uz="Tog' ko'rinishi" data-ru="Вид на горы">Tog' ko'rinishi</span></div>
+          <p class="room-desc" data-uz="Yog'och tokchali kichik kabinet, isitiladigan pol va ski-jihozlar uchun shaxsiy shkaf bilan jihozlangan ixcham alp uyasi." data-ru="Компактный альпийский номер с деревянным альковом, тёплым полом и личным шкафом для лыжного снаряжения.">Yog'och tokchali kichik kabinet, isitiladigan pol va ski-jihozlar uchun shaxsiy shkaf bilan jihozlangan ixcham alp uyasi.</p>
+        </div>
+        <div class="room-price">
+          <span class="from" data-uz="dan boshlab / kecha" data-ru="от / за ночь">dan boshlab / kecha</span>
+          <span class="amt">2 400 000 UZS</span>
+        </div>
+      </div>
+
+      <div class="room">
+        <div class="room-visual">
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="250" fill="#1c261c"/>
+            <path d="M0 190 L80 100 L160 170 L240 80 L320 150 L400 110 L400 250 L0 250 Z" fill="#526149"/>
+            <circle cx="330" cy="60" r="22" fill="#a9622e" opacity="0.8"/>
+            <rect x="60" y="130" width="120" height="80" fill="#f4f1e8" opacity="0.1"/>
+          </svg>
+        </div>
+        <div>
+          <div class="room-name" data-uz="Granite Chalet" data-ru="Granite Chalet">Granite Chalet</div>
+          <div class="room-meta"><span>64 m²</span><span data-uz="Kamin, terrasa" data-ru="Камин, терраса">Kamin, terrasa</span></div>
+          <p class="room-desc" data-uz="Ochiq olovli kamin, xususiy yog'och terrasa va cho'qqilarga qaragan chuqur vannaxona bilan ikki qavatli chalet." data-ru="Двухуровневое шале с открытым камином, собственной деревянной террасой и глубокой ванной с видом на вершины.">Ochiq olovli kamin, xususiy yog'och terrasa va cho'qqilarga qaragan chuqur vannaxona bilan ikki qavatli chalet.</p>
+        </div>
+        <div class="room-price">
+          <span class="from" data-uz="dan boshlab / kecha" data-ru="от / за ночь">dan boshlab / kecha</span>
+          <span class="amt">4 100 000 UZS</span>
+        </div>
+      </div>
+
+      <div class="room">
+        <div class="room-visual">
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="250" fill="#131a14"/>
+            <path d="M0 200 L60 110 L140 190 L220 90 L300 180 L400 100 L400 250 L0 250 Z" fill="#8b9a7f" opacity="0.9"/>
+            <rect x="20" y="140" width="180" height="90" fill="#0f1710" opacity="0.35"/>
+            <line x1="20" y1="140" x2="200" y2="140" stroke="#f4f1e8" stroke-width="1.5" opacity="0.6"/>
+            <line x1="20" y1="185" x2="200" y2="185" stroke="#f4f1e8" stroke-width="1.5" opacity="0.4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="room-name" data-uz="Summit Residence" data-ru="Summit Residence">Summit Residence</div>
+          <div class="room-meta"><span>110 m²</span><span data-uz="360° cho'qqi manzarasi" data-ru="Панорама 360°">360° cho'qqi manzarasi</span></div>
+          <p class="room-desc" data-uz="Lodjning eng yuqori qavatida joylashgan mustaqil rezidensiya — xususiy sauna, infinity hovuzga chiqish va shaxsiy dvoretskiy xizmati." data-ru="Отдельная резиденция на верхнем этаже лоджа — личная сауна, выход к бесконечному бассейну и персональный дворецкий.">Lodjning eng yuqori qavatida joylashgan mustaqil rezidensiya — xususiy sauna, infinity hovuzga chiqish va shaxsiy dvoretskiy xizmati.</p>
+        </div>
+        <div class="room-price">
+          <span class="from" data-uz="dan boshlab / kecha" data-ru="от / за ночь">dan boshlab / kecha</span>
+          <span class="amt">6 800 000 UZS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="amenities" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-uz="TAJRIBA" data-ru="ОПЫТ">TAJRIBA</span>
+      <h2 data-uz="Balandlikdagi osoyishtalik" data-ru="Умиротворение на высоте">Balandlikdagi osoyishtalik</h2>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a9622e" stroke-width="1.6"><path d="M3 18h18M6 18l3-9 3 5 2-4 3 8"/></svg>
+        <h3 data-uz="Ski-in / Ski-out" data-ru="Ski-in / Ski-out">Ski-in / Ski-out</h3>
+        <p data-uz="Lodjdan bevosita trassaga chiqish, shaxsiy instruktor va jihozlar xizmati bilan." data-ru="Прямой выход на трассу из лоджа, с личным инструктором и прокатом снаряжения.">Lodjdan bevosita trassaga chiqish, shaxsiy instruktor va jihozlar xizmati bilan.</p>
+      </div>
+      <div class="amenity">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a9622e" stroke-width="1.6"><rect x="3" y="8" width="18" height="12" rx="1"/><path d="M8 8V5a4 4 0 0 1 8 0v3"/></svg>
+        <h3 data-uz="Infinity SPA" data-ru="Infinity SPA">Infinity SPA</h3>
+        <p data-uz="Tog' manzarasiga ochiladigan isitiladigan basseyn, fin saunasi va tosh hammomi." data-ru="Подогреваемый бассейн с видом на горы, финская сауна и каменная баня.">Tog' manzarasiga ochiladigan isitiladigan basseyn, fin saunasi va tosh hammomi.</p>
+      </div>
+      <div class="amenity">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a9622e" stroke-width="1.6"><path d="M12 2v20M4 6h16M4 6l2 8h12l2-8"/></svg>
+        <h3 data-uz="Tog' konsierji" data-ru="Горный консьерж">Tog' konsierji</h3>
+        <p data-uz="Heliski turlari, yayov sayohatlar va yulduzlarni kuzatish kechalarini tashkil etadi." data-ru="Организует хели-ски туры, пешие маршруты и вечера наблюдения за звёздами.">Heliski turlari, yayov sayohatlar va yulduzlarni kuzatish kechalarini tashkil etadi.</p>
+      </div>
+      <div class="amenity">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a9622e" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <h3 data-uz="Vertolyot transferi" data-ru="Вертолётный трансфер">Vertolyot transferi</h3>
+        <p data-uz="Toshkentdan bevosita lodj hovlisiga, 20 daqiqada." data-ru="Прямо из Ташкента во двор лоджа, за 20 минут.">Toshkentdan bevosita lodj hovlisiga, 20 daqiqada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dining" class="dining reveal">
+  <div class="wrap dining-grid">
+    <div class="dining-art">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="300" fill="#3a4a3a"/>
+        <circle cx="200" cy="150" r="120" fill="#526149" opacity="0.5"/>
+        <path d="M60 220 Q200 80 340 220" stroke="#e8e2d4" stroke-width="2" fill="none" opacity="0.5"/>
+        <circle cx="200" cy="150" r="4" fill="#a9622e"/>
+        <circle cx="150" cy="170" r="3" fill="#e8e2d4" opacity="0.7"/>
+        <circle cx="250" cy="170" r="3" fill="#e8e2d4" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="dining-copy">
+      <span class="eyebrow" data-uz="RESTORAN" data-ru="РЕСТОРАН">RESTORAN</span>
+      <h2 data-uz="Qoraag'och" data-ru="Karaagac">Qoraag'och</h2>
+      <p data-uz="Mahalliy fermer mahsulotlari va tog' o'tlaridan tayyorlangan taomlar bilan alp oshxonasini zamonaviy tarzda talqin qiladigan flagman restoran." data-ru="Флагманский ресторан, современно переосмысливающий альпийскую кухню на основе продукции местных фермеров и горных трав.">Mahalliy fermer mahsulotlari va tog' o'tlaridan tayyorlangan taomlar bilan alp oshxonasini zamonaviy tarzda talqin qiladigan flagman restoran.</p>
+      <p data-uz="Kechqurun kamin oldida degustatsion menyu, kunduzi esa trassaga qaragan terrasada apres-ski taomlari taqdim etiladi." data-ru="Вечером — дегустационное меню у камина, днём — блюда apres-ski на террасе с видом на трассу.">Kechqurun kamin oldida degustatsion menyu, kunduzi esa trassaga qaragan terrasada apres-ski taomlari taqdim etiladi.</p>
+      <div class="dining-hours">
+        <div><span class="label" data-uz="NONUSHTA" data-ru="ЗАВТРАК">NONUSHTA</span><span>07:00 — 10:30</span></div>
+        <div><span class="label" data-uz="KECHKI OVQAT" data-ru="УЖИН">KECHKI OVQAT</span><span>19:00 — 23:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-uz="MEHMONLAR FIKRI" data-ru="ОТЗЫВЫ ГОСТЕЙ">MEHMONLAR FIKRI</span>
+      <h2 data-uz="Cho'qqilar sukunatida qolgan taassurotlar" data-ru="Впечатления в тишине вершин">Cho'qqilar sukunatida qolgan taassurotlar</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p data-uz="&ldquo;Xona derazasidan Chimyon tizmasi butun kengligicha ko'rinadi. Kaminning yonida tunash — bunday osoyishtalikni topish qiyin.&rdquo;" data-ru="&laquo;Из окна номера открывается весь Чимганский хребет. Ночевать у камина — такое спокойствие редко где найдёшь.&raquo;">&ldquo;Xona derazasidan Chimyon tizmasi butun kengligicha ko'rinadi. Kaminning yonida tunash — bunday osoyishtalikni topish qiyin.&rdquo;</p>
+        <div class="who">Dilnoza R. — Toshkent</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p data-uz="&ldquo;Ski-in/ski-out haqiqatan ham ishlaydi — botinkalarni kiyib, to'g'ridan-to'g'ri trassaga chiqdik. Xizmat esa har bir tafsilotda sezildi.&rdquo;" data-ru="&laquo;Ski-in/ski-out работает по-настоящему — надели ботинки и сразу вышли на трассу. Сервис чувствовался в каждой детали.&raquo;">&ldquo;Ski-in/ski-out haqiqatan ham ishlaydi — botinkalarni kiyib, to'g'ridan-to'g'ri trassaga chiqdik. Xizmat esa har bir tafsilotda sezildi.&rdquo;</p>
+        <div class="who">Aleksandr P. — Moskva</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p data-uz="&ldquo;Summit Residence'dagi sauna kechasi hayotimizdagi eng yaxshi bal oyi kechalaridan biri edi. Har bir detal o'ylab qilingan.&rdquo;" data-ru="&laquo;Ночь в сауне Summit Residence стала одним из лучших вечеров нашего медового месяца. Каждая деталь продумана.&raquo;">&ldquo;Summit Residence'dagi sauna kechasi hayotimizdagi eng yaxshi bal oyi kechalaridan biri edi. Har bir detal o'ylab qilingan.&rdquo;</p>
+        <div class="who">Malika &amp; Jasur — Samarqand</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="location" class="location reveal">
+  <div class="wrap loc-grid">
+    <div>
+      <span class="eyebrow" data-uz="MANZIL" data-ru="РАСПОЛОЖЕНИЕ">MANZIL</span>
+      <h2 style="margin-top:12px; font-size:clamp(28px,3.6vw,40px);" data-uz="Amirsoy tog' kurorti" data-ru="Горный курорт Амирсой">Amirsoy tog' kurorti</h2>
+      <ul class="loc-list">
+        <li><span data-uz="Toshkent shahri markazi" data-ru="Центр города Ташкент">Toshkent shahri markazi</span><span class="dist">55 km</span></li>
+        <li><span data-uz="Xumsan kanotli yo'l stansiyasi" data-ru="Станция канатной дороги Хумсан">Xumsan kanotli yo'l stansiyasi</span><span class="dist">2 km</span></li>
+        <li><span data-uz="Charvoq suv ombori" data-ru="Чарвакское водохранилище">Charvoq suv ombori</span><span class="dist">14 km</span></li>
+        <li><span data-uz="Toshkent xalqaro aeroporti" data-ru="Международный аэропорт Ташкента">Toshkent xalqaro aeroporti</span><span class="dist">68 km</span></li>
+      </ul>
+    </div>
+    <div class="loc-map">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="300" fill="#1c261c"/>
+        <path d="M20 250 Q120 60 220 200 Q300 90 380 180" stroke="#526149" stroke-width="3" fill="none"/>
+        <circle cx="220" cy="200" r="6" fill="#a9622e"/>
+        <circle cx="380" cy="180" r="4" fill="#9aa196"/>
+        <circle cx="20" cy="250" r="4" fill="#9aa196"/>
+        <text x="228" y="196" fill="#f4f1e8" font-family="Karla" font-size="12">Amirsoy</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="closing reveal">
+  <div class="wrap">
+    <span class="eyebrow" data-uz="BAND QILISH" data-ru="БРОНИРОВАНИЕ">BAND QILISH</span>
+    <h2 data-uz="Cho'qqilar sizni kutmoqda" data-ru="Вершины ждут вас" style="margin-top:16px;">Cho'qqilar sizni kutmoqda</h2>
+    <p data-uz="Qish mavsumi uchun joylar cheklangan. Xonangizni bugun bron qiling." data-ru="Места на зимний сезон ограничены. Забронируйте номер уже сегодня.">Qish mavsumi uchun joylar cheklangan. Xonangizni bugun bron qiling.</p>
+    <a class="cta" href="#booking" data-uz="Hoziroq bandlash" data-ru="Забронировать сейчас">Hoziroq bandlash</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Amirsoy Peak Lodge</h4>
+        <p data-uz="Amirsoy tog' kurorti, Bo'stonliq tumani, Toshkent viloyati, O'zbekiston" data-ru="Горный курорт Амирсой, Бостанлыкский район, Ташкентская область, Узбекистан">Amirsoy tog' kurorti, Bo'stonliq tumani, Toshkent viloyati, O'zbekiston</p>
+      </div>
+      <div>
+        <h4 data-uz="Aloqa" data-ru="Контакты">Aloqa</h4>
+        <a href="tel:+998712005588">+998 71 200 55 88</a>
+        <a href="mailto:reserve@amirsoypeaklodge.uz">reserve@amirsoypeaklodge.uz</a>
+      </div>
+      <div>
+        <h4 data-uz="Bo'limlar" data-ru="Разделы">Bo'limlar</h4>
+        <a href="#rooms" data-uz="Xonalar" data-ru="Номера">Xonalar</a>
+        <a href="#dining" data-uz="Restoran" data-ru="Ресторан">Restoran</a>
+        <a href="#location" data-uz="Manzil" data-ru="Расположение">Manzil</a>
+      </div>
+      <div>
+        <h4 data-uz="Ijtimoiy tarmoqlar" data-ru="Соцсети">Ijtimoiy tarmoqlar</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Telegram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Amirsoy Peak Lodge</span>
+      <span data-uz="Barcha huquqlar himoyalangan" data-ru="Все права защищены">Barcha huquqlar himoyalangan</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('nav').addEventListener('scroll', function(){});
+  window.addEventListener('scroll', function(){
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  var btnUz = document.getElementById('btn-uz');
+  var btnRu = document.getElementById('btn-ru');
+  var i18nEls = document.querySelectorAll('[data-uz][data-ru]');
+  function setLang(lang){
+    document.documentElement.setAttribute('data-lang-active', lang);
+    btnUz.classList.toggle('active', lang==='uz');
+    btnRu.classList.toggle('active', lang==='ru');
+    i18nEls.forEach(function(el){
+      var val = el.getAttribute(lang === 'ru' ? 'data-ru' : 'data-uz');
+      if(val !== null) el.textContent = val;
+    });
+  }
+  btnUz.addEventListener('click', function(){ setLang('uz'); });
+  btnRu.addEventListener('click', function(){ setLang('ru'); });
+
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>

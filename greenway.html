@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<title>GREENWAY Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap">
+<style>
+/* ============================================================
+   GREENWAY — Komolon st., Shaykhontohur. The whole page is one
+   move: an unremarkable grey street, a gate, then a courtyard
+   that keeps getting greener the further you scroll.
+   Committed single world: night-garden dark, lime-lit.
+   ============================================================ */
+:root{
+  --asphalt:#0e1210;
+  --asphalt-2:#161c19;
+  --bottle:#0a3325;
+  --bottle-2:#0f4a34;
+  --forest:#14603f;
+  --brick:#b5502f;
+  --brick-2:#8c3a1f;
+  --lime:#c4ec2f;
+  --lime-dim:#a3c826;
+  --chalk:#f1f4ea;
+  --chalk-dim:#b9c4b3;
+  --grey:#8d998b;
+  --line:rgba(241,244,234,0.13);
+  --line-2:rgba(241,244,234,0.28);
+  --lime-line:rgba(196,236,47,0.36);
+  --lit:#f1f4ea;
+  --on-lit:#101a13;
+  --on-lit-2:#4c5c50;
+}
+:root:not([data-theme="light"]){ color-scheme:dark; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --asphalt:#0a0e0c; --asphalt-2:#121815; }
+}
+:root[data-theme="dark"]{ --asphalt:#0a0e0c; --asphalt-2:#121815; }
+:root[data-theme="light"]{ color-scheme:dark; --asphalt:#111614; --asphalt-2:#19201c; }
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--asphalt);
+  color:var(--chalk);
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.55;overflow-x:clip;cursor:none;
+  -webkit-font-smoothing:antialiased;
+}
+@media (hover:none),(pointer:coarse){ body{cursor:auto;} a,button{cursor:pointer;} }
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+}
+a{color:inherit;text-decoration:none;}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit;border:none;background:none;}
+button{cursor:none;}
+@media (hover:none),(pointer:coarse){ button{cursor:pointer;} }
+svg{display:block;}
+::selection{background:var(--lime);color:var(--asphalt);}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;}
+
+h1,h2,h3,h4{font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;font-weight:700;
+  line-height:0.92;letter-spacing:-0.035em;text-wrap:balance;}
+.ser{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em;}
+
+.wrap{max-width:1460px;margin:0 auto;padding:0 clamp(20px,4.2vw,72px);}
+.pad{padding:clamp(84px,11vw,168px) 0;}
+
+.kick{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.67rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--lime);display:inline-flex;align-items:center;gap:11px;}
+.kick::before{content:"";width:20px;height:8px;background:var(--brick);flex:none;}
+.kick.bare::before{display:none;}
+
+/* ---------- cursor / progress / loader ---------- */
+#cursor{position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--lime);
+  pointer-events:none;z-index:9999;transform:translate(-50%,-50%);
+  transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),background .3s,border-radius .3s;}
+#cursor.big{width:76px;height:76px;background:rgba(196,236,47,.16);border:1.5px solid var(--lime);}
+@media (hover:none),(pointer:coarse){ #cursor{display:none;} }
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:9998;
+  background:linear-gradient(90deg,var(--brick),var(--forest),var(--lime));}
+
+#loader{position:fixed;inset:0;z-index:10000;background:var(--asphalt);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  transition:opacity .9s ease,visibility .9s ease;}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none;}
+/* two gate leaves parting to show green */
+.lo-gate{position:absolute;inset:0;display:flex;}
+.lo-gate i{flex:1;background:var(--asphalt-2);border-right:1px solid var(--line);
+  animation:gateL 1.5s cubic-bezier(.76,0,.24,1) forwards .75s;}
+.lo-gate i+i{border-right:none;border-left:1px solid var(--line);animation-name:gateR;}
+@keyframes gateL{to{transform:translateX(-101%);}}
+@keyframes gateR{to{transform:translateX(101%);}}
+.lo-green{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%, var(--bottle-2), var(--asphalt) 78%);
+  opacity:0;animation:loGreen 1.4s ease forwards .9s;}
+@keyframes loGreen{to{opacity:1;}}
+.lo-word{position:relative;z-index:3;text-align:center;}
+.lo-word b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+  font-size:clamp(1.8rem,8vw,3.4rem);letter-spacing:.02em;color:var(--chalk);overflow:hidden;}
+.lo-word b span{display:inline-block;transform:translateY(105%);
+  animation:loUp 1s cubic-bezier(.16,1,.3,1) forwards .15s;}
+.lo-word em{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.05rem;
+  color:var(--lime);margin-top:8px;opacity:0;animation:loFade .8s ease forwards 1.5s;}
+@keyframes loUp{to{transform:translateY(0);}}
+@keyframes loFade{to{opacity:1;}}
+@media (prefers-reduced-motion: reduce){ #loader{display:none;} }
+
+/* ---------- nav ---------- */
+header.site{position:fixed;top:0;left:0;right:0;z-index:300;padding:18px 0;
+  transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent;}
+header.site.stuck{background:rgba(10,14,12,.9);backdrop-filter:blur(14px);padding:11px 0;border-bottom-color:var(--line);}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand svg{width:26px;height:26px;flex:none;}
+.brand b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.06rem;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--chalk);}
+nav.links{display:flex;gap:clamp(14px,2vw,32px);font-size:.71rem;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--chalk-dim);}
+nav.links a{position:relative;padding-bottom:4px;transition:color .3s;}
+nav.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lime);
+  transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.6,0,.2,1);}
+nav.links a:hover{color:var(--chalk);}
+nav.links a:hover::after{transform:scaleX(1);transform-origin:left;}
+.nav-r{display:flex;align-items:center;gap:13px;}
+.lang{display:flex;border:1px solid var(--line-2);overflow:hidden;}
+.lang button{padding:6px 12px;font-size:.66rem;font-weight:700;letter-spacing:.12em;color:var(--chalk-dim);
+  transition:background .3s,color .3s;}
+.lang button.active{background:var(--lime);color:var(--asphalt);}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.71rem;letter-spacing:.14em;
+  text-transform:uppercase;padding:14px 26px;white-space:nowrap;}
+.btn-lime{background:var(--lime);color:var(--asphalt);transition:background .35s;}
+.btn-lime:hover{background:#d8ff45;}
+.btn-brick{background:var(--brick);color:var(--chalk);transition:background .35s;}
+.btn-brick:hover{background:var(--brick-2);}
+.btn-line{border:1px solid var(--line-2);color:var(--chalk);transition:border-color .35s,color .35s;}
+.btn-line:hover{border-color:var(--lime);color:var(--lime);}
+.btn .ar{transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+.btn:hover .ar{transform:translateX(5px);}
+.magnetic{transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+.menu-btn{display:none;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--chalk);}
+
+@media (prefers-reduced-motion: no-preference){
+  .rv{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);}
+  .rv.in{opacity:1;transform:none;}
+  .rv-s{opacity:0;transform:scale(1.05);transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.2,.8,.2,1);}
+  .rv-s.in{opacity:1;transform:none;}
+}
+
+/* ==================== HERO: the grey street ==================== */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  background:var(--asphalt);}
+.hero-bg{position:absolute;inset:0;}
+.hero-bg svg{width:100%;height:100%;}
+.hero-veil{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,14,12,.78) 0%,rgba(10,14,12,.28) 36%,rgba(10,14,12,.9) 86%,var(--asphalt) 100%);}
+.hero-in{position:relative;z-index:2;padding-top:126px;padding-bottom:clamp(26px,4vw,48px);}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;flex-wrap:wrap;
+  padding-bottom:clamp(20px,4vw,42px);}
+.hero-top .r{text-align:right;font-size:.71rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--chalk-dim);line-height:1.9;}
+.hero-title{font-size:clamp(2.9rem,12.8vw,11rem);color:var(--chalk);letter-spacing:-0.045em;}
+.hero-title .ln{display:block;overflow:hidden;}
+.hero-title .ln > span{display:inline-block;transform:translateY(108%);
+  animation:lnUp 1.15s cubic-bezier(.16,1,.3,1) forwards;}
+.hero-title .ln:nth-of-type(1) > span{animation-delay:1.9s;}
+.hero-title .ln:nth-of-type(2) > span{animation-delay:2.05s;}
+.hero-title .ln:nth-of-type(3) > span{animation-delay:2.2s;}
+.hero-title .grn{color:var(--lime);}
+.hero-title .sr{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;
+  letter-spacing:-0.01em;color:var(--lime);}
+@keyframes lnUp{to{transform:translateY(0);}}
+@media (prefers-reduced-motion: reduce){ .hero-title .ln > span{transform:none;animation:none;} }
+.hero-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;flex-wrap:wrap;
+  margin-top:clamp(20px,3vw,36px);}
+.hero-lede{max-width:42ch;font-size:clamp(1rem,1.5vw,1.16rem);color:var(--chalk-dim);}
+.hero-lede b{color:var(--lime);font-weight:500;}
+.hero-cue{display:flex;align-items:center;gap:11px;font-size:.63rem;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--chalk-dim);}
+.hero-cue i{width:50px;height:2px;background:var(--line-2);position:relative;overflow:hidden;display:block;}
+.hero-cue i::after{content:"";position:absolute;top:0;left:-100%;width:100%;height:2px;background:var(--lime);
+  animation:cueRun 2s ease-in-out infinite;}
+@keyframes cueRun{0%{left:-100%;}55%{left:100%;}100%{left:100%;}}
+
+/* booking — a gate-panel of four slats */
+.gatebar{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr) auto;
+  background:var(--lit);color:var(--on-lit);border-top:4px solid var(--lime);}
+.gatebar .f{padding:17px clamp(15px,2vw,28px);border-right:1px solid rgba(16,26,19,.14);}
+.gatebar .f:nth-of-type(4){border-right:none;}
+.gatebar label{display:block;font-size:.6rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--forest);margin-bottom:5px;}
+.gatebar input,.gatebar select{width:100%;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;
+  font-size:1.02rem;color:var(--on-lit);}
+.gatebar input:focus,.gatebar select:focus{outline:none;}
+.gatebar .go{display:flex;}
+.gatebar .go button{background:var(--bottle);color:var(--chalk);padding:0 clamp(20px,2.6vw,38px);
+  font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;transition:background .35s;white-space:nowrap;}
+.gatebar .go button:hover{background:var(--forest);}
+.geo-row{position:relative;z-index:3;background:var(--asphalt-2);border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:13px clamp(20px,4.2vw,72px);font-size:.83rem;color:var(--chalk-dim);}
+.geo-row b{color:var(--lime);font-weight:500;}
+@media (max-width:920px){
+  .gatebar{grid-template-columns:1fr 1fr;}
+  .gatebar .f{border-right:none;border-bottom:1px solid rgba(16,26,19,.14);}
+  .gatebar .f:nth-of-type(odd){border-right:1px solid rgba(16,26,19,.14);}
+  .gatebar .go{grid-column:1/-1;}
+  .gatebar .go button{width:100%;justify-content:center;padding:18px;}
+}
+
+/* ==================== THE GATE: the reveal ==================== */
+.gate{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+  background:linear-gradient(180deg,var(--asphalt) 0%,var(--bottle) 62%,var(--bottle-2) 100%);}
+.gate .bg{position:absolute;inset:0;}
+.gate .bg svg{width:100%;height:100%;}
+.gate-in{position:relative;z-index:2;width:100%;padding:130px 0 80px;}
+.gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;}
+.gate-h{font-size:clamp(2.3rem,6.4vw,5.6rem);color:var(--chalk);margin:18px 0 24px;}
+.gate-h .sr{color:var(--lime);}
+.gate-p{max-width:50ch;color:var(--chalk-dim);font-size:1.03rem;margin-bottom:15px;}
+.gate-vis{position:relative;aspect-ratio:1/1;overflow:hidden;}
+.gate-vis svg{width:100%;height:100%;transition:transform 1.6s cubic-bezier(.2,.8,.2,1);}
+.gate-vis:hover svg{transform:scale(1.05);}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  margin-top:clamp(48px,7vw,84px);border-block:1px solid var(--line);}
+.numbers div{background:var(--bottle);padding:24px 18px;}
+.numbers b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+  font-size:clamp(1.9rem,3.8vw,3.2rem);color:var(--lime);line-height:1;font-variant-numeric:tabular-nums;
+  letter-spacing:-0.04em;}
+.numbers span{display:block;font-size:.63rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--grey);margin-top:9px;}
+@media (max-width:900px){ .gate-grid{grid-template-columns:1fr;} .numbers{grid-template-columns:1fr 1fr;} }
+
+/* ==================== MARQUEE ==================== */
+.mq{background:var(--lime);color:var(--asphalt);overflow:hidden;white-space:nowrap;padding:12px 0;}
+.mq .track{display:inline-block;animation:mqRun 28s linear infinite;}
+.mq span{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(.95rem,2vw,1.5rem);
+  letter-spacing:-0.02em;padding:0 1.6rem;text-transform:uppercase;}
+.mq span.d{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;text-transform:none;opacity:.6;}
+@keyframes mqRun{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ==================== ROOMS: pinned horizontal ==================== */
+.rooms{height:440vh;position:relative;background:var(--bottle-2);}
+.rooms-stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;}
+.rooms-head{padding-top:100px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+.rooms-head h2{font-size:clamp(1.9rem,4.4vw,3.4rem);color:var(--chalk);}
+.rooms-head h2 .sr{color:var(--lime);}
+.rooms-view{flex:1;display:flex;align-items:center;overflow:hidden;}
+.rooms-track{display:flex;will-change:transform;padding-left:clamp(20px,4.2vw,72px);}
+.rm{flex:0 0 auto;width:min(88vw,940px);margin-right:clamp(18px,3vw,48px);
+  display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(16px,2.6vw,44px);align-items:stretch;}
+.rm-vis{position:relative;overflow:hidden;background:var(--bottle);min-height:clamp(260px,42vh,460px);}
+.rm-vis svg{width:100%;height:100%;position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);}
+.rm:hover .rm-vis svg{transform:scale(1.06);}
+.rm-vis .no{position:absolute;top:14px;left:16px;z-index:2;font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800;font-size:clamp(2.6rem,5.4vw,4.2rem);letter-spacing:-0.06em;color:var(--lime);opacity:.9;line-height:1;}
+.rm-info{display:flex;flex-direction:column;justify-content:center;}
+.rm-info h3{font-size:clamp(1.6rem,3.2vw,2.5rem);color:var(--chalk);margin-bottom:12px;}
+.rm-info > p{color:var(--chalk-dim);font-size:.94rem;max-width:34ch;margin-bottom:20px;}
+.rm-spec{display:flex;flex-direction:column;margin-bottom:20px;}
+.rm-spec span{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);
+  font-size:.7rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--grey);}
+.rm-spec span b{color:var(--chalk);letter-spacing:0;text-transform:none;font-size:.87rem;font-weight:500;}
+.rm-price{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.04em;
+  font-size:clamp(1.5rem,3vw,2.1rem);color:var(--lime);margin-bottom:18px;font-variant-numeric:tabular-nums;}
+.rm-price small{display:block;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.61rem;
+  letter-spacing:.17em;text-transform:uppercase;color:var(--grey);margin-top:3px;}
+.rooms-bar{height:2px;background:var(--line);margin:0 clamp(20px,4.2vw,72px) 40px;position:relative;}
+.rooms-bar .fill{position:absolute;inset:0;width:0;background:var(--lime);}
+@media (max-width:820px){ .rm{grid-template-columns:1fr;width:84vw;gap:16px;} .rm-vis{min-height:200px;} .rooms{height:400vh;} }
+
+/* ==================== FLOATING TYPE moment ==================== */
+.float{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:var(--forest);text-align:center;padding:120px 0;}
+.float .bg{position:absolute;inset:0;}
+.float .bg svg{width:100%;height:100%;}
+.float-in{position:relative;z-index:2;padding:0 clamp(20px,4vw,60px);}
+.float h2{font-size:clamp(2.6rem,10vw,8.5rem);color:var(--chalk);}
+.float h2 .sr{color:var(--lime);}
+.float p{max-width:46ch;margin:26px auto 0;color:rgba(241,244,234,.82);font-size:1.03rem;}
+
+/* ==================== AMENITIES bento ==================== */
+.amen{background:var(--asphalt);}
+.amen-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:42px;}
+.amen-head h2{font-size:clamp(2.1rem,5.2vw,4.2rem);color:var(--chalk);}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(126px,auto);gap:10px;}
+.bx{border:1px solid var(--line);padding:24px;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  justify-content:space-between;gap:26px;transition:border-color .4s,transform .5s cubic-bezier(.2,.8,.2,1);}
+.bx:hover{border-color:var(--lime-line);transform:translateY(-5px);}
+.bx h4{font-size:1.2rem;color:var(--chalk);letter-spacing:-0.02em;}
+.bx p{font-size:.85rem;color:var(--chalk-dim);max-width:32ch;margin-top:7px;}
+.bx .k{font-size:.61rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);}
+.bx svg.deco{position:absolute;right:-8px;bottom:-8px;width:128px;height:128px;opacity:.55;pointer-events:none;}
+.b1{grid-column:span 4;grid-row:span 2;background:linear-gradient(140deg,rgba(20,96,63,.55),transparent 66%);}
+.b2{grid-column:span 2;grid-row:span 2;background:linear-gradient(140deg,rgba(196,236,47,.14),transparent 66%);}
+.b3{grid-column:span 2;}
+.b4{grid-column:span 2;}
+.b5{grid-column:span 2;}
+.b6{grid-column:span 3;grid-row:span 2;background:linear-gradient(140deg,rgba(181,80,47,.30),transparent 66%);}
+.b7{grid-column:span 3;grid-row:span 2;}
+@media (max-width:900px){
+  .bento{grid-template-columns:repeat(2,1fr);}
+  .b1,.b2,.b3,.b4,.b5,.b6,.b7{grid-column:span 2;grid-row:span 1;}
+  .b1,.b2,.b6{grid-row:span 2;}
+}
+
+/* ==================== DINING: light editorial ==================== */
+.dine{background:var(--lit);color:var(--on-lit);}
+.dine-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(24px,4vw,64px);align-items:center;}
+.dine-vis{position:relative;aspect-ratio:5/4;overflow:hidden;}
+.dine-vis svg{width:100%;height:100%;transition:transform 1.3s cubic-bezier(.2,.8,.2,1);}
+.dine-vis:hover svg{transform:scale(1.05);}
+.dine-c .kick{color:var(--forest);}
+.dine-c .kick::before{background:var(--brick);}
+.dine-c h2{font-size:clamp(1.9rem,4.4vw,3.4rem);margin:16px 0 18px;color:var(--on-lit);}
+.dine-c h2 .sr{color:var(--brick);}
+.dine-c p{color:var(--on-lit-2);max-width:44ch;margin-bottom:24px;font-size:.99rem;}
+.hours{display:flex;flex-direction:column;}
+.hours div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;
+  border-bottom:1px solid rgba(16,26,19,.15);font-size:.92rem;}
+.hours div span:first-child{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;color:var(--on-lit);}
+.hours div span:last-child{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--on-lit-2);align-self:center;text-align:right;font-variant-numeric:tabular-nums;}
+@media (max-width:900px){ .dine-grid{grid-template-columns:1fr;} }
+
+/* ==================== GALLERY exhibition wall ==================== */
+.gal{background:var(--bottle);}
+.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:36px;}
+.gal-head h2{font-size:clamp(2.1rem,5.2vw,4.2rem);color:var(--chalk);}
+.gfil{display:flex;gap:7px;flex-wrap:wrap;}
+.gfil button{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:9px 17px;
+  border:1px solid var(--line-2);color:var(--chalk-dim);transition:all .3s;}
+.gfil button:hover{border-color:var(--lime);color:var(--lime);}
+.gfil button.active{background:var(--lime);border-color:var(--lime);color:var(--asphalt);}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;grid-auto-flow:dense;}
+.tile{overflow:hidden;position:relative;background:var(--asphalt);}
+.tile svg{width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);}
+.tile:hover svg{transform:scale(1.07);}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,12,.6),transparent 55%);
+  opacity:0;transition:opacity .4s;}
+.tile:hover::after{opacity:1;}
+.tile .lab{position:absolute;left:15px;bottom:13px;z-index:2;font-size:.63rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--lime);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;}
+.tile:hover .lab{opacity:1;transform:none;}
+.tile.hide{display:none;}
+.t-a{grid-column:span 4;grid-row:span 2;}
+.t-b{grid-column:span 2;}
+.t-c{grid-column:span 2;}
+.t-d{grid-column:span 2;grid-row:span 2;}
+.t-e{grid-column:span 4;}
+.t-f{grid-column:span 2;}
+.t-g{grid-column:span 2;}
+@media (max-width:860px){
+  .wall{grid-template-columns:repeat(2,1fr);}
+  .t-a,.t-b,.t-c,.t-d,.t-e,.t-f,.t-g{grid-column:span 2;grid-row:span 1;}
+  .t-a,.t-d{grid-row:span 2;}
+}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(10,14,12,.96);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:6vw;opacity:0;pointer-events:none;transition:opacity .4s;}
+.lb.open{opacity:1;pointer-events:auto;}
+.lb svg{max-width:min(100%,1000px);max-height:80svh;width:100%;}
+.lb-x{position:absolute;top:24px;right:28px;font-size:.7rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--chalk);}
+
+/* ==================== REVIEWS ==================== */
+.rev{background:var(--asphalt);}
+.rev-top{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:42px;}
+.rev-score{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.06em;
+  font-size:clamp(4.2rem,12vw,8.6rem);color:var(--lime);line-height:.82;font-variant-numeric:tabular-nums;}
+.rev-score small{display:block;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.63rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-top:12px;}
+.rev-top h2{font-size:clamp(1.6rem,3.4vw,2.7rem);color:var(--chalk);}
+.rev-top h2 .sr{color:var(--lime);}
+.rev-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;
+  scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;}
+.rev-track::-webkit-scrollbar{height:5px;}
+.rev-track::-webkit-scrollbar-thumb{background:var(--line-2);}
+.rc{scroll-snap-align:start;flex:0 0 min(82vw,400px);background:var(--asphalt-2);border:1px solid var(--line);
+  padding:28px;display:flex;flex-direction:column;gap:18px;border-left:3px solid var(--lime);}
+.rc .st{color:var(--lime);letter-spacing:4px;font-size:.88rem;}
+.rc q{font-size:1.02rem;color:var(--chalk);line-height:1.5;quotes:none;}
+.rc .who{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  gap:12px;font-size:.65rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--grey);}
+.rc .who b{color:var(--chalk-dim);}
+
+/* ==================== LOCATION ==================== */
+.loc{position:relative;min-height:92svh;overflow:hidden;display:flex;align-items:flex-end;background:var(--asphalt-2);}
+.loc .bg{position:absolute;inset:0;}
+.loc .bg svg{width:100%;height:100%;}
+.loc::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(10,14,12,.5),rgba(10,14,12,.25) 40%,rgba(10,14,12,.94));}
+.loc-in{position:relative;z-index:2;width:100%;padding:120px 0 clamp(48px,7vw,86px);}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:end;}
+.loc-grid h2{font-size:clamp(2.2rem,5.6vw,4.4rem);color:var(--chalk);margin:16px 0 20px;}
+.loc-grid h2 .sr{color:var(--lime);}
+.loc-addr{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:1.16rem;color:var(--lime);line-height:1.5;}
+.near div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-2);}
+.near div:first-child{border-top:1px solid var(--line-2);}
+.near b{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:1rem;color:var(--chalk);letter-spacing:-0.01em;}
+.near span{font-size:.71rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--lime);
+  align-self:center;white-space:nowrap;font-variant-numeric:tabular-nums;}
+@media (max-width:860px){ .loc-grid{grid-template-columns:1fr;} }
+
+/* ==================== CTA ==================== */
+.cta{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:var(--bottle-2);text-align:center;padding:110px 0;}
+.cta .bg{position:absolute;inset:0;}
+.cta .bg svg{width:100%;height:100%;}
+.cta-in{position:relative;z-index:2;padding:0 clamp(20px,4vw,60px);}
+.cta h2{font-size:clamp(2.7rem,10.6vw,9.2rem);color:var(--chalk);}
+.cta h2 .sr{color:var(--lime);}
+.cta p{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:1.24rem;
+  color:rgba(241,244,234,.8);max-width:42ch;margin:24px auto 34px;}
+.cta-btns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;}
+.cta-btns .btn{padding:18px 34px;font-size:.75rem;}
+
+/* ==================== FOOTER ==================== */
+footer{background:var(--asphalt);border-top:1px solid var(--line);padding:clamp(56px,7vw,86px) 0 28px;}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:clamp(24px,4vw,48px);padding-bottom:44px;}
+.foot .fb p{color:var(--chalk-dim);max-width:32ch;margin-top:14px;font-size:.9rem;}
+.foot h4{font-size:.63rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);
+  margin-bottom:15px;font-family:'DM Sans',sans-serif;}
+.foot a,.foot .fl{display:block;font-size:.9rem;color:var(--chalk-dim);margin-bottom:9px;transition:color .3s;}
+.foot a:hover{color:var(--lime);}
+.foot-b{padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;font-size:.75rem;color:var(--grey);}
+@media (max-width:900px){ .foot{grid-template-columns:1fr 1fr;} }
+@media (max-width:960px){ nav.links{display:none;} .menu-btn{display:block;} }
+@media (max-width:520px){ .nav-r .btn{display:none;} }
+
+[data-i18n-ru]{display:none;}
+[data-lang="ru"] [data-i18n-ru]{display:revert;}
+[data-lang="ru"] [data-i18n-uz]{display:none;}
+</style>
+
+<div id="loader">
+  <div class="lo-green"></div>
+  <div class="lo-gate"><i></i><i></i></div>
+  <div class="lo-word">
+    <b><span>GREENWAY</span></b>
+    <em data-i18n-uz>Darvoza ortidagi bog&lsquo;</em>
+    <em data-i18n-ru>Сад за воротами</em>
+  </div>
+</div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="site" id="siteHead">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="GREENWAY Hotel">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" fill="none" stroke="#c4ec2f" stroke-width="2"/>
+        <path d="M16 26 V13" stroke="#c4ec2f" stroke-width="2"/>
+        <path d="M16 15 c-8 0 -8 -8 0 -9 8 1 8 9 0 9 Z" fill="#c4ec2f"/>
+      </svg>
+      <b>Greenway</b>
+    </a>
+    <nav class="links">
+      <a href="#courtyard"><span data-i18n-uz>Hovli</span><span data-i18n-ru>Двор</span></a>
+      <a href="#rooms"><span data-i18n-uz>Xonalar</span><span data-i18n-ru>Номера</span></a>
+      <a href="#amenities"><span data-i18n-uz>Qulayliklar</span><span data-i18n-ru>Удобства</span></a>
+      <a href="#gallery"><span data-i18n-uz>Galereya</span><span data-i18n-ru>Галерея</span></a>
+      <a href="#location"><span data-i18n-uz>Manzil</span><span data-i18n-ru>Адрес</span></a>
+    </nav>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Til / Язык">
+        <button type="button" data-lang-btn="uz" class="active">UZ</button>
+        <button type="button" data-lang-btn="ru">RU</button>
+      </div>
+      <a href="#book" class="btn btn-lime magnetic">
+        <span data-i18n-uz>Bron qilish</span><span data-i18n-ru>Забронировать</span>
+      </a>
+      <button type="button" class="menu-btn" onclick="document.getElementById('rooms').scrollIntoView()">
+        <span data-i18n-uz>Menyu</span><span data-i18n-ru>Меню</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<!-- ================= HERO: THE GREY STREET ================= -->
+<section class="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gwSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2a332e"/><stop offset="55%" stop-color="#19201c"/><stop offset="100%" stop-color="#0e1210"/>
+        </linearGradient>
+        <linearGradient id="gwWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#252d28"/><stop offset="100%" stop-color="#121814"/>
+        </linearGradient>
+        <linearGradient id="gwGate" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c4ec2f"/><stop offset="60%" stop-color="#14603f"/><stop offset="100%" stop-color="#0a3325"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#gwSky)"/>
+      <!-- dense flat blocks: Shaykhontohur mahalla skyline, deliberately grey -->
+      <g fill="#1c2320">
+        <rect x="0" y="240" width="210" height="760"/>
+        <rect x="230" y="180" width="180" height="820"/>
+        <rect x="430" y="300" width="150" height="700"/>
+        <rect x="1030" y="210" width="200" height="790"/>
+        <rect x="1250" y="290" width="160" height="710"/>
+        <rect x="1430" y="160" width="170" height="840"/>
+      </g>
+      <!-- window grid, mostly dark -->
+      <g fill="#f1f4ea" fill-opacity=".07">
+        <rect x="30" y="290" width="34" height="46"/><rect x="90" y="290" width="34" height="46"/><rect x="150" y="290" width="34" height="46"/>
+        <rect x="30" y="380" width="34" height="46"/><rect x="90" y="380" width="34" height="46"/><rect x="150" y="380" width="34" height="46"/>
+        <rect x="30" y="470" width="34" height="46"/><rect x="150" y="470" width="34" height="46"/>
+        <rect x="260" y="230" width="36" height="48"/><rect x="330" y="230" width="36" height="48"/>
+        <rect x="260" y="320" width="36" height="48"/><rect x="330" y="320" width="36" height="48"/>
+        <rect x="260" y="410" width="36" height="48"/><rect x="330" y="410" width="36" height="48"/>
+        <rect x="1060" y="260" width="36" height="48"/><rect x="1140" y="260" width="36" height="48"/>
+        <rect x="1060" y="350" width="36" height="48"/><rect x="1140" y="350" width="36" height="48"/>
+        <rect x="1470" y="210" width="36" height="48"/><rect x="1540" y="210" width="36" height="48"/>
+        <rect x="1470" y="300" width="36" height="48"/><rect x="1540" y="300" width="36" height="48"/>
+      </g>
+      <!-- a few lit ones, warm -->
+      <g fill="#e8c98a" fill-opacity=".5">
+        <rect x="90" y="470" width="34" height="46"/><rect x="330" y="500" width="36" height="48"/>
+        <rect x="1060" y="440" width="36" height="48"/><rect x="1540" y="390" width="36" height="48"/>
+      </g>
+      <!-- the street wall in front, plain -->
+      <rect x="580" y="330" width="450" height="670" fill="url(#gwWall)"/>
+      <g stroke="#f1f4ea" stroke-opacity=".05" stroke-width="1">
+        <path d="M580 420 H1030 M580 510 H1030 M580 600 H1030 M580 690 H1030 M580 780 H1030"/>
+      </g>
+      <!-- THE GATE: the only green thing on the street -->
+      <path d="M700 1000 V560 a105 105 0 0 1 210 0 V1000 Z" fill="#0e1210"/>
+      <path d="M712 1000 V562 a93 93 0 0 1 186 0 V1000 Z" fill="url(#gwGate)" opacity=".9"/>
+      <!-- gate bars -->
+      <g stroke="#0e1210" stroke-opacity=".55" stroke-width="7">
+        <path d="M745 1000 V590 M775 1000 V572 M805 1000 V566 M835 1000 V572 M865 1000 V590"/>
+      </g>
+      <path d="M690 1002 V558 a115 115 0 0 1 230 0 V1002" fill="none" stroke="#c4ec2f" stroke-width="4" opacity=".85"/>
+      <!-- leaves spilling over the gate arch -->
+      <g fill="#c4ec2f" fill-opacity=".55">
+        <ellipse cx="700" cy="540" rx="26" ry="14" transform="rotate(-25 700 540)"/>
+        <ellipse cx="760" cy="500" rx="30" ry="15" transform="rotate(-14 760 500)"/>
+        <ellipse cx="830" cy="492" rx="30" ry="15" transform="rotate(10 830 492)"/>
+        <ellipse cx="898" cy="530" rx="26" ry="14" transform="rotate(28 898 530)"/>
+      </g>
+      <g fill="#14603f" fill-opacity=".8">
+        <ellipse cx="730" cy="520" rx="24" ry="13" transform="rotate(-20 730 520)"/>
+        <ellipse cx="800" cy="486" rx="28" ry="14"/>
+        <ellipse cx="868" cy="514" rx="24" ry="13" transform="rotate(22 868 514)"/>
+      </g>
+      <!-- lime spill on the pavement -->
+      <ellipse cx="805" cy="990" rx="230" ry="52" fill="#c4ec2f" opacity=".14"/>
+      <!-- pavement -->
+      <rect x="0" y="930" width="1600" height="70" fill="#161c19"/>
+      <g stroke="#f1f4ea" stroke-opacity=".05" stroke-width="1"><path d="M0 962 H1600"/></g>
+      <!-- brick kerb accent -->
+      <rect x="0" y="926" width="1600" height="5" fill="#b5502f" opacity=".45"/>
+    </svg>
+    <div class="hero-veil"></div>
+  </div>
+
+  <div class="hero-in wrap">
+    <div class="hero-top">
+      <span class="kick"><span data-i18n-uz>Komolon koʻchasi 120 &middot; Shayxontohur</span><span data-i18n-ru>ул. Комолон, 120 &middot; Шайхантахур</span></span>
+      <span class="r" data-i18n-uz>Toshkent, Oʻzbekiston<br>Ichki hovli &middot; 24 xona</span>
+      <span class="r" data-i18n-ru>Ташкент, Узбекистан<br>Внутренний двор &middot; 24 номера</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="ln" data-i18n-uz><span>KO&lsquo;CHADAN</span></span>
+      <span class="ln" data-i18n-uz><span>BIR <span class="grn">DARVOZA</span></span></span>
+      <span class="ln" data-i18n-uz><span><span class="sr">narigi tomonda.</span></span></span>
+      <span class="ln" data-i18n-ru><span>ЗА ОДНИМИ</span></span>
+      <span class="ln" data-i18n-ru><span><span class="grn">ВОРОТАМИ</span></span></span>
+      <span class="ln" data-i18n-ru><span><span class="sr">от улицы.</span></span></span>
+    </h1>
+
+    <div class="hero-bot">
+      <p class="hero-lede">
+        <span data-i18n-uz>Toshkentning eng zich mahallasidagi kulrang koʻcha. Bitta temir darvoza. Uning orqasida &mdash; <b>toʻliq bir bogʻ.</b></span>
+        <span data-i18n-ru>Серая улица в самой плотной махалле Ташкента. Одни железные ворота. За ними &mdash; <b>целый сад.</b></span>
+      </p>
+      <span class="hero-cue"><span data-i18n-uz>Darvozani oching</span><span data-i18n-ru>Откройте ворота</span><i></i></span>
+    </div>
+  </div>
+
+  <div class="gatebar" id="book">
+    <div class="f">
+      <label data-i18n-uz>Kelish</label><label data-i18n-ru>Заезд</label>
+      <input type="date" value="2026-09-14" aria-label="Check in">
+    </div>
+    <div class="f">
+      <label data-i18n-uz>Ketish</label><label data-i18n-ru>Выезд</label>
+      <input type="date" value="2026-09-17" aria-label="Check out">
+    </div>
+    <div class="f">
+      <label data-i18n-uz>Mehmonlar</label><label data-i18n-ru>Гости</label>
+      <select aria-label="Guests">
+        <option data-i18n-uz>1 mehmon</option><option data-i18n-ru>1 гость</option>
+        <option data-i18n-uz selected>2 mehmon</option><option data-i18n-ru selected>2 гостя</option>
+        <option data-i18n-uz>3 mehmon</option><option data-i18n-ru>3 гостя</option>
+        <option data-i18n-uz>4 mehmon</option><option data-i18n-ru>4 гостя</option>
+      </select>
+    </div>
+    <div class="f">
+      <label data-i18n-uz>Xona turi</label><label data-i18n-ru>Тип номера</label>
+      <select aria-label="Room type">
+        <option data-i18n-uz>Barcha xonalar</option><option data-i18n-ru>Все номера</option>
+        <option data-i18n-uz>Standart</option><option data-i18n-ru>Стандарт</option>
+        <option data-i18n-uz>Hovliga qaragan</option><option data-i18n-ru>С видом во двор</option>
+        <option data-i18n-uz>Oilaviy</option><option data-i18n-ru>Семейный</option>
+        <option data-i18n-uz>Terrasali lyuks</option><option data-i18n-ru>Люкс с террасой</option>
+      </select>
+    </div>
+    <div class="go">
+      <button type="button" onclick="alert('Demo. Bu forma haqiqiy bron tizimiga ulanishi kerak. / Демо. Форму нужно подключить к реальной системе бронирования.')">
+        <span data-i18n-uz>Boʻsh xonani koʻrish</span><span data-i18n-ru>Посмотреть номера</span><span class="ar">&rarr;</span>
+      </button>
+    </div>
+  </div>
+  <div class="geo-row">
+    <p>
+      <span data-i18n-uz>Bizni odatda xaritada topishadi &mdash; <b>Yandex va Google&lsquo;da 4.7</b>, 1 200 dan ortiq baho.</span>
+      <span data-i18n-ru>Обычно нас находят на карте &mdash; <b>4.7 в Яндексе и Google</b>, более 1 200 оценок.</span>
+    </p>
+    <a href="tel:+998881307447" class="btn btn-line magnetic">+998 88 130 74 47</a>
+  </div>
+</section>
+
+<!-- ================= THE GATE / COURTYARD REVEAL ================= -->
+<section class="gate" id="courtyard">
+  <div class="bg">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="cyG" cx="50%" cy="46%" r="62%">
+          <stop offset="0%" stop-color="#14603f" stop-opacity=".85"/>
+          <stop offset="100%" stop-color="#0a3325" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#cyG)"/>
+      <!-- canopy silhouette from above -->
+      <g fill="#0a3325" fill-opacity=".7">
+        <circle cx="180" cy="120" r="150"/><circle cx="420" cy="60" r="120"/>
+        <circle cx="1380" cy="140" r="160"/><circle cx="1120" cy="50" r="110"/>
+        <circle cx="120" cy="880" r="170"/><circle cx="1480" cy="900" r="150"/>
+      </g>
+      <g fill="#c4ec2f" fill-opacity=".16">
+        <circle cx="250" cy="180" r="60"/><circle cx="1300" cy="200" r="50"/>
+        <circle cx="200" cy="820" r="55"/><circle cx="1420" cy="830" r="45"/>
+      </g>
+      <!-- hanging vines -->
+      <g stroke="#c4ec2f" stroke-opacity=".2" stroke-width="2" fill="none">
+        <path d="M300 0 q20 160 -10 300"/><path d="M620 0 q-24 180 6 340"/>
+        <path d="M980 0 q26 170 -8 320"/><path d="M1300 0 q-18 150 10 280"/>
+      </g>
+    </svg>
+  </div>
+  <div class="gate-in wrap">
+    <div class="gate-grid">
+      <div class="rv">
+        <span class="kick"><span data-i18n-uz>Hovli</span><span data-i18n-ru>Двор</span></span>
+        <h2 class="gate-h">
+          <span data-i18n-uz>Tashqarida 38 daraja. <span class="sr">Ichkarida &mdash; soya.</span></span>
+          <span data-i18n-ru>Снаружи 38 градусов. <span class="sr">Внутри &mdash; тень.</span></span>
+        </h2>
+        <p class="gate-p" data-i18n-uz>Bino 1970-yillarda mahalla uyi sifatida qurilgan, va uning eng qimmatli qismi &mdash; oʻrtadagi hovli. Biz uni buzmadik: aksincha, tokni saqlab qoldik, ikkita chinorni kesmadik va hovuzni tozalab, qaytadan toʻldirdik.</p>
+        <p class="gate-p" data-i18n-ru>Здание построено в 1970-х как махаллинский дом, и самое ценное в нём &mdash; двор посередине. Мы его не тронули: сохранили виноградник, не спилили два чинара, вычистили и снова наполнили бассейн.</p>
+        <p class="gate-p" data-i18n-uz>Barcha 24 xona shu hovliga qaraydi. Koʻcha shovqini devor ortida qoladi &mdash; kechqurun bu yerda faqat suv va barglar eshitiladi.</p>
+        <p class="gate-p" data-i18n-ru>Все 24 номера выходят в этот двор. Уличный шум остаётся за стеной &mdash; вечером здесь слышно только воду и листву.</p>
+        <a href="#rooms" class="btn btn-lime magnetic" style="margin-top:16px">
+          <span data-i18n-uz>Xonalarni koʻrish</span><span data-i18n-ru>Смотреть номера</span><span class="ar">&rarr;</span>
+        </a>
+      </div>
+      <div class="gate-vis rv-s">
+        <svg viewBox="0 0 700 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="cvS" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f4a34"/><stop offset="100%" stop-color="#0a3325"/>
+            </linearGradient>
+            <linearGradient id="cvW" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7fd6c0"/><stop offset="100%" stop-color="#0f4a34"/>
+            </linearGradient>
+          </defs>
+          <rect width="700" height="700" fill="url(#cvS)"/>
+          <!-- surrounding balconies, four sides, seen looking up -->
+          <g fill="none" stroke="#c4ec2f" stroke-opacity=".28" stroke-width="2">
+            <rect x="70" y="70" width="560" height="560"/>
+            <rect x="130" y="130" width="440" height="440"/>
+            <rect x="190" y="190" width="320" height="320"/>
+          </g>
+          <g fill="#b5502f" fill-opacity=".5">
+            <rect x="70" y="70" width="560" height="14"/><rect x="70" y="616" width="560" height="14"/>
+            <rect x="70" y="70" width="14" height="560"/><rect x="616" y="70" width="14" height="560"/>
+          </g>
+          <!-- the pool -->
+          <ellipse cx="350" cy="380" rx="120" ry="86" fill="url(#cvW)" opacity=".9"/>
+          <ellipse cx="350" cy="380" rx="120" ry="86" fill="none" stroke="#c4ec2f" stroke-opacity=".45" stroke-width="2"/>
+          <g stroke="#f1f4ea" stroke-opacity=".22" stroke-width="2" fill="none">
+            <path d="M255 365 q95 -20 190 0"/><path d="M262 400 q88 -18 176 0"/>
+          </g>
+          <!-- the two chinar trees -->
+          <g>
+            <path d="M200 300 v-90" stroke="#b5502f" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="200" cy="185" r="66" fill="#14603f"/>
+            <circle cx="172" cy="165" r="38" fill="#c4ec2f" fill-opacity=".5"/>
+            <circle cx="226" cy="176" r="32" fill="#c4ec2f" fill-opacity=".35"/>
+            <path d="M510 320 v-100" stroke="#b5502f" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="510" cy="195" r="74" fill="#14603f"/>
+            <circle cx="540" cy="172" r="40" fill="#c4ec2f" fill-opacity=".5"/>
+            <circle cx="482" cy="182" r="30" fill="#c4ec2f" fill-opacity=".3"/>
+          </g>
+          <!-- vine trellis over one corner -->
+          <g stroke="#c4ec2f" stroke-opacity=".4" stroke-width="2" fill="none">
+            <path d="M90 560 h180 M90 590 h180 M120 545 v70 M180 545 v70 M240 545 v70"/>
+          </g>
+          <g fill="#c4ec2f" fill-opacity=".45">
+            <circle cx="120" cy="560" r="9"/><circle cx="160" cy="590" r="8"/><circle cx="215" cy="565" r="9"/>
+            <circle cx="255" cy="592" r="7"/>
+          </g>
+          <!-- terracotta tables -->
+          <g fill="#b5502f" fill-opacity=".8">
+            <circle cx="480" cy="510" r="26"/><circle cx="560" cy="450" r="20"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="numbers rv">
+      <div><b>24</b><span data-i18n-uz>Xona</span><span data-i18n-ru>Номера</span></div>
+      <div><b>4.7</b><span data-i18n-uz>Xarita reytingi</span><span data-i18n-ru>Рейтинг на картах</span></div>
+      <div><b>1970</b><span data-i18n-uz>Bino yili</span><span data-i18n-ru>Год постройки</span></div>
+      <div><b>2</b><span data-i18n-uz>Eski chinor</span><span data-i18n-ru>Старых чинара</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="mq" aria-hidden="true">
+  <div class="track">
+    <span>Komolon 120</span><span class="d">&mdash;</span><span>Ichki hovli</span><span class="d">&mdash;</span>
+    <span>Внутренний двор</span><span class="d">&mdash;</span><span>Tok soyasi</span><span class="d">&mdash;</span>
+    <span>Shayxontohur</span><span class="d">&mdash;</span>
+    <span>Komolon 120</span><span class="d">&mdash;</span><span>Ichki hovli</span><span class="d">&mdash;</span>
+    <span>Внутренний двор</span><span class="d">&mdash;</span><span>Tok soyasi</span><span class="d">&mdash;</span>
+    <span>Shayxontohur</span><span class="d">&mdash;</span>
+  </div>
+</div>
+
+<!-- ================= ROOMS pinned ================= -->
+<section class="rooms" id="rooms">
+  <div class="rooms-stick">
+    <div class="wrap rooms-head">
+      <div>
+        <span class="kick"><span data-i18n-uz>Xonalar</span><span data-i18n-ru>Номера</span></span>
+        <h2 style="margin-top:12px">
+          <span data-i18n-uz>Hammasi <span class="sr">bogʻga qaraydi.</span></span>
+          <span data-i18n-ru>Все окна <span class="sr">выходят в сад.</span></span>
+        </h2>
+      </div>
+      <span class="kick bare" style="color:var(--grey)"><span data-i18n-uz>Yon tomonga aylantiring</span><span data-i18n-ru>Листайте вбок</span> &rarr;</span>
+    </div>
+
+    <div class="rooms-view">
+      <div class="rooms-track" id="rTrack">
+
+        <article class="rm">
+          <div class="rm-vis">
+            <span class="no">01</span>
+            <svg viewBox="0 0 560 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="gr1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#14603f"/><stop offset="100%" stop-color="#0a3325"/></linearGradient></defs>
+              <rect width="560" height="460" fill="url(#gr1)"/>
+              <rect x="40" y="240" width="240" height="140" rx="3" fill="#f1f4ea" opacity=".85"/>
+              <rect x="40" y="224" width="240" height="18" fill="#b5502f" opacity=".85"/>
+              <rect x="340" y="70" width="180" height="240" fill="#0e1210" opacity=".5"/>
+              <rect x="352" y="82" width="156" height="216" fill="#c4ec2f" opacity=".28"/>
+              <path d="M430 70 V310 M340 190 H520" stroke="#0a3325" stroke-width="4"/>
+              <circle cx="430" cy="150" r="30" fill="#c4ec2f" fill-opacity=".45"/>
+            </svg>
+          </div>
+          <div class="rm-info">
+            <h3 data-i18n-uz>Standart</h3><h3 data-i18n-ru>Стандарт</h3>
+            <p data-i18n-uz>Ixcham va salqin xona, hovliga qaragan deraza va kondisioner. Yozda ham 24 daraja.</p>
+            <p data-i18n-ru>Компактный прохладный номер с окном во двор и кондиционером. Даже летом здесь 24 градуса.</p>
+            <div class="rm-spec">
+              <span><span data-i18n-uz>Maydon</span><span data-i18n-ru>Площадь</span><b>19 m&sup2;</b></span>
+              <span><span data-i18n-uz>Mehmonlar</span><span data-i18n-ru>Гостей</span><b>2</b></span>
+              <span><span data-i18n-uz>Karavot</span><span data-i18n-ru>Кровать</span><b>Queen</b></span>
+            </div>
+            <div class="rm-price">518 800 <small data-i18n-uz>soʻm / kecha</small><small data-i18n-ru>сум / ночь</small></div>
+            <a href="#book" class="btn btn-line magnetic"><span data-i18n-uz>Tanlash</span><span data-i18n-ru>Выбрать</span></a>
+          </div>
+        </article>
+
+        <article class="rm">
+          <div class="rm-vis">
+            <span class="no">02</span>
+            <svg viewBox="0 0 560 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="gr2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c4ec2f"/><stop offset="100%" stop-color="#0a3325"/></linearGradient></defs>
+              <rect width="560" height="460" fill="#0a3325"/>
+              <rect width="560" height="460" fill="url(#gr2)" opacity=".35"/>
+              <rect x="60" y="60" width="200" height="180" fill="#0e1210" opacity=".45"/>
+              <g fill="#c4ec2f" fill-opacity=".4">
+                <ellipse cx="110" cy="110" rx="30" ry="16" transform="rotate(-20 110 110)"/>
+                <ellipse cx="175" cy="145" rx="34" ry="17"/>
+                <ellipse cx="230" cy="105" rx="28" ry="15" transform="rotate(18 230 105)"/>
+              </g>
+              <rect x="180" y="270" width="300" height="140" rx="3" fill="#f1f4ea" opacity=".88"/>
+              <rect x="180" y="254" width="300" height="18" fill="#14603f"/>
+              <circle cx="480" cy="130" r="46" fill="#b5502f" opacity=".65"/>
+            </svg>
+          </div>
+          <div class="rm-info">
+            <h3 data-i18n-uz>Hovliga qaragan</h3><h3 data-i18n-ru>С видом во двор</h3>
+            <p data-i18n-uz>Birinchi qavatda, tok soyasiga chiquvchi eshik bilan. Ertalab derazani ochsangiz &mdash; barglar.</p>
+            <p data-i18n-ru>На первом этаже, с дверью прямо в виноградную тень. Откроете утром окно &mdash; листва.</p>
+            <div class="rm-spec">
+              <span><span data-i18n-uz>Maydon</span><span data-i18n-ru>Площадь</span><b>26 m&sup2;</b></span>
+              <span><span data-i18n-uz>Mehmonlar</span><span data-i18n-ru>Гостей</span><b>2</b></span>
+              <span><span data-i18n-uz>Karavot</span><span data-i18n-ru>Кровать</span><b>King</b></span>
+            </div>
+            <div class="rm-price">712 000 <small data-i18n-uz>soʻm / kecha</small><small data-i18n-ru>сум / ночь</small></div>
+            <a href="#book" class="btn btn-line magnetic"><span data-i18n-uz>Tanlash</span><span data-i18n-ru>Выбрать</span></a>
+          </div>
+        </article>
+
+        <article class="rm">
+          <div class="rm-vis">
+            <span class="no">03</span>
+            <svg viewBox="0 0 560 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="gr3" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b5502f"/><stop offset="100%" stop-color="#0a3325"/></linearGradient></defs>
+              <rect width="560" height="460" fill="url(#gr3)"/>
+              <rect x="40" y="230" width="200" height="150" rx="3" fill="#f1f4ea" opacity=".85"/>
+              <rect x="270" y="260" width="150" height="120" rx="3" fill="#f1f4ea" opacity=".6"/>
+              <rect x="40" y="392" width="380" height="12" fill="#c4ec2f" opacity=".7"/>
+              <rect x="430" y="80" width="100" height="230" fill="#0e1210" opacity=".45"/>
+              <rect x="442" y="92" width="76" height="206" fill="#c4ec2f" opacity=".25"/>
+              <circle cx="180" cy="120" r="42" fill="#c4ec2f" fill-opacity=".3"/>
+            </svg>
+          </div>
+          <div class="rm-info">
+            <h3 data-i18n-uz>Oilaviy</h3><h3 data-i18n-ru>Семейный</h3>
+            <p data-i18n-uz>Ikki xonali, alohida yotoqxona va divanli mehmonxona. Bolalar hovlida bemalol oʻynay oladi.</p>
+            <p data-i18n-ru>Две комнаты: отдельная спальня и гостиная с диваном. Детям во дворе есть где играть.</p>
+            <div class="rm-spec">
+              <span><span data-i18n-uz>Maydon</span><span data-i18n-ru>Площадь</span><b>38 m&sup2;</b></span>
+              <span><span data-i18n-uz>Mehmonlar</span><span data-i18n-ru>Гостей</span><b>4</b></span>
+              <span><span data-i18n-uz>Karavot</span><span data-i18n-ru>Кровать</span><b>King + 2</b></span>
+            </div>
+            <div class="rm-price">964 000 <small data-i18n-uz>soʻm / kecha</small><small data-i18n-ru>сум / ночь</small></div>
+            <a href="#book" class="btn btn-line magnetic"><span data-i18n-uz>Tanlash</span><span data-i18n-ru>Выбрать</span></a>
+          </div>
+        </article>
+
+        <article class="rm">
+          <div class="rm-vis">
+            <span class="no">04</span>
+            <svg viewBox="0 0 560 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="gr4" cx="50%" cy="45%" r="60%">
+                  <stop offset="0%" stop-color="#c4ec2f" stop-opacity=".55"/><stop offset="100%" stop-color="#c4ec2f" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="560" height="460" fill="#0f4a34"/>
+              <rect width="560" height="460" fill="url(#gr4)"/>
+              <!-- terrace railing -->
+              <g stroke="#c4ec2f" stroke-opacity=".6" stroke-width="3" fill="none">
+                <path d="M40 330 H520 M40 300 H520"/>
+                <path d="M90 300 V370 M180 300 V370 M270 300 V370 M360 300 V370 M450 300 V370"/>
+              </g>
+              <rect x="120" y="120" width="320" height="140" rx="3" fill="#f1f4ea" opacity=".85"/>
+              <rect x="120" y="104" width="320" height="18" fill="#b5502f"/>
+              <g fill="#14603f" fill-opacity=".8">
+                <circle cx="80" cy="410" r="34"/><circle cx="480" cy="415" r="30"/>
+              </g>
+              <g fill="#c4ec2f" fill-opacity=".45">
+                <circle cx="70" cy="395" r="18"/><circle cx="492" cy="400" r="16"/>
+              </g>
+            </svg>
+          </div>
+          <div class="rm-info">
+            <h3 data-i18n-uz>Terrasali lyuks</h3><h3 data-i18n-ru>Люкс с террасой</h3>
+            <p data-i18n-uz>Uchinchi qavat, oʻz terrasasi bilan &mdash; hovli kaftdek koʻrinadi. Kechki payt eng yaxshi joy.</p>
+            <p data-i18n-ru>Третий этаж, собственная терраса &mdash; двор как на ладони. Вечером лучшее место в отеле.</p>
+            <div class="rm-spec">
+              <span><span data-i18n-uz>Maydon</span><span data-i18n-ru>Площадь</span><b>46 m&sup2;</b></span>
+              <span><span data-i18n-uz>Mehmonlar</span><span data-i18n-ru>Гостей</span><b>2&ndash;3</b></span>
+              <span><span data-i18n-uz>Terrasa</span><span data-i18n-ru>Терраса</span><b>14 m&sup2;</b></span>
+            </div>
+            <div class="rm-price">1 340 000 <small data-i18n-uz>soʻm / kecha</small><small data-i18n-ru>сум / ночь</small></div>
+            <a href="#book" class="btn btn-lime magnetic"><span data-i18n-uz>Tanlash</span><span data-i18n-ru>Выбрать</span><span class="ar">&rarr;</span></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+    <div class="rooms-bar"><div class="fill" id="rFill"></div></div>
+  </div>
+</section>
+
+<!-- ================= FLOATING TYPE ================= -->
+<section class="float">
+  <div class="bg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><radialGradient id="flG" cx="50%" cy="50%" r="66%">
+        <stop offset="0%" stop-color="#1c7a52"/><stop offset="100%" stop-color="#0a3325"/></radialGradient></defs>
+      <rect width="1600" height="900" fill="url(#flG)"/>
+      <!-- dappled light through leaves -->
+      <g fill="#c4ec2f" fill-opacity=".12">
+        <ellipse cx="180" cy="130" rx="90" ry="46" transform="rotate(-18 180 130)"/>
+        <ellipse cx="420" cy="240" rx="70" ry="36" transform="rotate(12 420 240)"/>
+        <ellipse cx="1240" cy="150" rx="100" ry="50" transform="rotate(22 1240 150)"/>
+        <ellipse cx="1460" cy="330" rx="76" ry="38" transform="rotate(-14 1460 330)"/>
+        <ellipse cx="260" cy="700" rx="86" ry="44" transform="rotate(8 260 700)"/>
+        <ellipse cx="1320" cy="760" rx="94" ry="46" transform="rotate(-24 1320 760)"/>
+        <ellipse cx="700" cy="820" rx="70" ry="34"/>
+      </g>
+      <g fill="#0a3325" fill-opacity=".5">
+        <ellipse cx="90" cy="380" rx="120" ry="60" transform="rotate(20 90 380)"/>
+        <ellipse cx="1540" cy="600" rx="130" ry="64" transform="rotate(-16 1540 600)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="float-in rv-s">
+    <span class="kick bare" style="justify-content:center"><span data-i18n-uz>Kechqurun</span><span data-i18n-ru>Вечером</span></span>
+    <h2 style="margin-top:20px">
+      <span data-i18n-uz>SHAHAR <span class="sr">devor</span><br>ORTIDA QOLADI.</span>
+      <span data-i18n-ru>ГОРОД ОСТАЁТСЯ <span class="sr">за</span><br>СТЕНОЙ.</span>
+    </h2>
+    <p data-i18n-uz>Komolon koʻchasi tinchimaydi. Lekin bu yerda, chinorlar ostida, soat oʻn birda faqat suv shovqini eshitiladi &mdash; va u yetarli.</p>
+    <p data-i18n-ru>Улица Комолон не затихает. Но здесь, под чинарами, в одиннадцать вечера слышно только воду &mdash; и этого достаточно.</p>
+  </div>
+</section>
+
+<!-- ================= AMENITIES ================= -->
+<section class="amen pad" id="amenities">
+  <div class="wrap">
+    <div class="amen-head rv">
+      <div>
+        <span class="kick"><span data-i18n-uz>Qulayliklar</span><span data-i18n-ru>Удобства</span></span>
+        <h2 style="margin-top:12px"><span data-i18n-uz>Bogʻ atrofidagi hamma narsa</span><span data-i18n-ru>Всё вокруг сада</span></h2>
+      </div>
+      <p style="max-width:34ch;color:var(--chalk-dim);font-size:.94rem">
+        <span data-i18n-uz>Hovli &mdash; markaz. Qolgan hamma narsa uning atrofida joylashgan va unga qaraydi.</span>
+        <span data-i18n-ru>Двор &mdash; центр. Всё остальное расположено вокруг него и смотрит в него.</span>
+      </p>
+    </div>
+
+    <div class="bento rv">
+      <div class="bx b1">
+        <span class="k" data-i18n-uz>01 &mdash; Hovlining oʻrtasida</span><span class="k" data-i18n-ru>01 &mdash; В центре двора</span>
+        <div>
+          <h4 data-i18n-uz>Ochiq hovuz, may&ndash;sentabr</h4><h4 data-i18n-ru>Открытый бассейн, май&ndash;сентябрь</h4>
+          <p data-i18n-uz>12 metr, chinorlar soyasida. Mehmonlar uchun bepul, 08:00&ndash;22:00. Bolalar uchun sayoz qismi bor.</p>
+          <p data-i18n-ru>12 метров в тени чинар. Для гостей бесплатно, 08:00&ndash;22:00. Есть мелкая часть для детей.</p>
+        </div>
+        <svg class="deco" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M6 60 q14 -14 28 0 t28 0 t28 0 t24 0" fill="none" stroke="#c4ec2f" stroke-opacity=".5" stroke-width="3"/>
+          <path d="M6 82 q14 -14 28 0 t28 0 t28 0 t24 0" fill="none" stroke="#c4ec2f" stroke-opacity=".3" stroke-width="3"/>
+          <path d="M6 38 q14 -14 28 0 t28 0 t28 0 t24 0" fill="none" stroke="#c4ec2f" stroke-opacity=".2" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <div class="bx b2">
+        <span class="k" data-i18n-uz>02 &mdash; Tok ostida</span><span class="k" data-i18n-ru>02 &mdash; Под виноградом</span>
+        <div><h4 data-i18n-uz>Yozgi choyxona</h4><h4 data-i18n-ru>Летняя чайхана</h4>
+          <p data-i18n-uz>Koʻrpachalar, past stollar, cheksiz choy. Kechqurun hamma shu yerda toʻplanadi.</p>
+          <p data-i18n-ru>Курпачи, низкие столы, бесконечный чай. Вечером все собираются здесь.</p></div>
+        <svg class="deco" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M10 30 h100 M10 52 h100 M30 20 v50 M60 20 v50 M90 20 v50"
+                fill="none" stroke="#c4ec2f" stroke-opacity=".4" stroke-width="2"/>
+          <circle cx="30" cy="70" r="9" fill="#c4ec2f" fill-opacity=".45"/>
+          <circle cx="62" cy="80" r="8" fill="#c4ec2f" fill-opacity=".35"/>
+          <circle cx="92" cy="68" r="9" fill="#c4ec2f" fill-opacity=".45"/>
+        </svg>
+      </div>
+
+      <div class="bx b3">
+        <span class="k">03</span>
+        <div><h4 data-i18n-uz>Bepul avtoturargoh</h4><h4 data-i18n-ru>Бесплатная парковка</h4>
+          <p data-i18n-uz>Yopiq hovlida 14 joy, darvoza tunu kun qulflanadi.</p>
+          <p data-i18n-ru>14 мест во внутреннем дворе, ворота запираются круглосуточно.</p></div>
+      </div>
+
+      <div class="bx b4">
+        <span class="k">04</span>
+        <div><h4 data-i18n-uz>Wi-Fi hovlida ham</h4><h4 data-i18n-ru>Wi-Fi и во дворе</h4>
+          <p data-i18n-uz>Uchta nuqta, 200 Mbit/s. Terrasada ham toʻliq ushlaydi.</p>
+          <p data-i18n-ru>Три точки, 200 Мбит/с. На террасе ловит полностью.</p></div>
+      </div>
+
+      <div class="bx b5">
+        <span class="k">05</span>
+        <div><h4 data-i18n-uz>Kir yuvish xizmati</h4><h4 data-i18n-ru>Прачечная</h4>
+          <p data-i18n-uz>Bir kunda, dazmollangan holda qaytariladi.</p>
+          <p data-i18n-ru>За день, возвращаем выглаженным.</p></div>
+      </div>
+
+      <div class="bx b6">
+        <span class="k" data-i18n-uz>06 &mdash; Sharq tomonda</span><span class="k" data-i18n-ru>06 &mdash; С восточной стороны</span>
+        <div><h4 data-i18n-uz>Tandir va yozgi oshxona</h4><h4 data-i18n-ru>Тандыр и летняя кухня</h4>
+          <p data-i18n-uz>Yakshanba kunlari palov pishiramiz. Mehmonlar uchun &mdash; oldindan ayting, joy ajratamiz.</p>
+          <p data-i18n-ru>По воскресеньям готовим плов. Для гостей &mdash; предупредите заранее, оставим место.</p></div>
+        <svg class="deco" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="72" r="34" fill="none" stroke="#b5502f" stroke-opacity=".65" stroke-width="3"/>
+          <path d="M60 38 V22 M42 42 l-8 -12 M78 42 l8 -12" stroke="#b5502f" stroke-opacity=".45" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+
+      <div class="bx b7">
+        <span class="k" data-i18n-uz>07 &mdash; Qabulda</span><span class="k" data-i18n-ru>07 &mdash; На ресепшене</span>
+        <div><h4 data-i18n-uz>24 soat va transfer</h4><h4 data-i18n-ru>Круглосуточно и трансфер</h4>
+          <p data-i18n-uz>Qabul hech qachon yopilmaydi. Aeroportdan kutib olamiz &mdash; 130 000 soʻm, oldindan ayting.</p>
+          <p data-i18n-ru>Ресепшен не закрывается. Встретим в аэропорту &mdash; 130 000 сум, предупредите заранее.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DINING ================= -->
+<section class="dine pad">
+  <div class="wrap">
+    <div class="dine-grid">
+      <div class="dine-vis rv-s">
+        <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="dnG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#14603f"/><stop offset="100%" stop-color="#b5502f"/></linearGradient></defs>
+          <rect width="700" height="560" fill="url(#dnG)"/>
+          <!-- long table under the vine -->
+          <rect x="90" y="300" width="520" height="26" rx="4" fill="#f1f4ea" opacity=".9"/>
+          <g fill="#0a3325" fill-opacity=".55">
+            <rect x="130" y="326" width="14" height="120"/><rect x="556" y="326" width="14" height="120"/>
+          </g>
+          <!-- plates -->
+          <g fill="#f1f4ea" fill-opacity=".85">
+            <circle cx="200" cy="290" r="28"/><circle cx="350" cy="290" r="34"/><circle cx="500" cy="290" r="28"/>
+          </g>
+          <g fill="#c4ec2f" fill-opacity=".55">
+            <circle cx="350" cy="290" r="18"/><circle cx="200" cy="290" r="12"/><circle cx="500" cy="290" r="12"/>
+          </g>
+          <!-- trellis overhead -->
+          <g stroke="#c4ec2f" stroke-opacity=".45" stroke-width="3" fill="none">
+            <path d="M40 60 H660 M40 110 H660"/>
+            <path d="M140 40 V130 M280 40 V130 M420 40 V130 M560 40 V130"/>
+          </g>
+          <g fill="#c4ec2f" fill-opacity=".5">
+            <circle cx="160" cy="120" r="13"/><circle cx="200" cy="140" r="11"/>
+            <circle cx="320" cy="125" r="14"/><circle cx="360" cy="148" r="10"/>
+            <circle cx="470" cy="118" r="12"/><circle cx="510" cy="142" r="11"/>
+          </g>
+          <!-- chairs -->
+          <g fill="#0a3325" fill-opacity=".6">
+            <rect x="240" y="360" width="60" height="70" rx="4"/><rect x="400" y="360" width="60" height="70" rx="4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="dine-c rv">
+        <span class="kick"><span data-i18n-uz>Ovqatlanish</span><span data-i18n-ru>Питание</span></span>
+        <h2><span data-i18n-uz>Bitta uzun stol, <span class="sr">tok ostida.</span></span>
+            <span data-i18n-ru>Один длинный стол <span class="sr">под виноградом.</span></span></h2>
+        <p data-i18n-uz>Restoran emas &mdash; hovlidagi umumiy stol. Nonushta narxga kiradi va uni hovlida beramiz: tandir non, tuxum, pishloq, mavsumiy meva, choy. Kunduzi stol boʻsh turadi &mdash; ishlashingiz ham, tushlik qilishingiz ham mumkin.</p>
+        <p data-i18n-ru>Не ресторан &mdash; общий стол во дворе. Завтрак включён, и подаём его во дворе: тандырная лепёшка, яйца, сыр, сезонные фрукты, чай. Днём стол свободен &mdash; можно работать или пообедать.</p>
+        <div class="hours">
+          <div><span data-i18n-uz>Nonushta hovlida</span><span data-i18n-ru>Завтрак во дворе</span><span>07:00 &ndash; 10:30</span></div>
+          <div><span data-i18n-uz>Choyxona ochiq</span><span data-i18n-ru>Чайхана открыта</span><span>10:30 &ndash; 23:00</span></div>
+          <div><span data-i18n-uz>Yakshanba palovi</span><span data-i18n-ru>Воскресный плов</span><span>13:00</span></div>
+          <div><span data-i18n-uz>Vegetarian variant</span><span data-i18n-ru>Вегетарианский вариант</span><span data-i18n-uz>Ayting</span><span data-i18n-ru>Скажите нам</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gal pad" id="gallery">
+  <div class="wrap">
+    <div class="gal-head rv">
+      <div>
+        <span class="kick"><span data-i18n-uz>Galereya</span><span data-i18n-ru>Галерея</span></span>
+        <h2 style="margin-top:12px"><span data-i18n-uz>Devor ortida</span><span data-i18n-ru>За стеной</span></h2>
+      </div>
+      <div class="gfil" role="group">
+        <button type="button" data-f="all" class="active"><span data-i18n-uz>Barchasi</span><span data-i18n-ru>Все</span></button>
+        <button type="button" data-f="yard"><span data-i18n-uz>Hovli</span><span data-i18n-ru>Двор</span></button>
+        <button type="button" data-f="rooms"><span data-i18n-uz>Xonalar</span><span data-i18n-ru>Номера</span></button>
+        <button type="button" data-f="food"><span data-i18n-uz>Stol</span><span data-i18n-ru>Стол</span></button>
+      </div>
+    </div>
+
+    <div class="wall">
+      <div class="tile t-a" data-cat="yard" tabindex="0" role="button" aria-label="Hovli">
+        <svg viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="wA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1c7a52"/><stop offset="100%" stop-color="#0a3325"/></linearGradient></defs>
+          <rect width="900" height="560" fill="url(#wA)"/>
+          <ellipse cx="450" cy="400" rx="250" ry="110" fill="#7fd6c0" opacity=".55"/>
+          <ellipse cx="450" cy="400" rx="250" ry="110" fill="none" stroke="#c4ec2f" stroke-opacity=".5" stroke-width="3"/>
+          <g stroke="#f1f4ea" stroke-opacity=".25" stroke-width="3" fill="none">
+            <path d="M250 385 q200 -26 400 0"/><path d="M262 425 q188 -24 376 0"/>
+          </g>
+          <path d="M180 300 v-110" stroke="#b5502f" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="180" cy="160" r="86" fill="#14603f"/>
+          <circle cx="145" cy="132" r="46" fill="#c4ec2f" fill-opacity=".45"/>
+          <path d="M730 320 v-120" stroke="#b5502f" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="730" cy="168" r="94" fill="#14603f"/>
+          <circle cx="768" cy="140" r="48" fill="#c4ec2f" fill-opacity=".4"/>
+        </svg>
+        <span class="lab" data-i18n-uz>Hovuz, chinorlar ostida</span><span class="lab" data-i18n-ru>Бассейн под чинарами</span>
+      </div>
+
+      <div class="tile t-b" data-cat="rooms" tabindex="0" role="button" aria-label="Xona">
+        <svg viewBox="0 0 450 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="450" height="270" fill="#0f4a34"/>
+          <rect x="30" y="120" width="180" height="110" rx="3" fill="#f1f4ea" opacity=".85"/>
+          <rect x="30" y="106" width="180" height="16" fill="#b5502f"/>
+          <rect x="260" y="40" width="150" height="180" fill="#0e1210" opacity=".45"/>
+          <rect x="272" y="52" width="126" height="156" fill="#c4ec2f" opacity=".28"/>
+        </svg>
+        <span class="lab" data-i18n-uz>Standart xona</span><span class="lab" data-i18n-ru>Стандартный номер</span>
+      </div>
+
+      <div class="tile t-c" data-cat="food" tabindex="0" role="button" aria-label="Stol">
+        <svg viewBox="0 0 450 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="450" height="270" fill="#b5502f"/>
+          <rect x="30" y="150" width="390" height="18" rx="4" fill="#f1f4ea" opacity=".9"/>
+          <g fill="#f1f4ea" fill-opacity=".85"><circle cx="120" cy="140" r="26"/><circle cx="225" cy="140" r="32"/><circle cx="330" cy="140" r="26"/></g>
+          <g fill="#14603f" fill-opacity=".7"><circle cx="225" cy="140" r="16"/><circle cx="120" cy="140" r="11"/><circle cx="330" cy="140" r="11"/></g>
+          <g stroke="#c4ec2f" stroke-opacity=".55" stroke-width="3" fill="none"><path d="M20 50 H430 M20 84 H430"/></g>
+        </svg>
+        <span class="lab" data-i18n-uz>Umumiy stol</span><span class="lab" data-i18n-ru>Общий стол</span>
+      </div>
+
+      <div class="tile t-d" data-cat="yard" tabindex="0" role="button" aria-label="Tok">
+        <svg viewBox="0 0 450 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="450" height="560" fill="#0a3325"/>
+          <g stroke="#c4ec2f" stroke-opacity=".45" stroke-width="3" fill="none">
+            <path d="M20 90 H430 M20 150 H430 M20 210 H430"/>
+            <path d="M90 60 V240 M225 60 V240 M360 60 V240"/>
+          </g>
+          <g fill="#c4ec2f" fill-opacity=".5">
+            <circle cx="110" cy="240" r="16"/><circle cx="150" cy="272" r="13"/><circle cx="90" cy="286" r="12"/>
+            <circle cx="250" cy="248" r="17"/><circle cx="290" cy="284" r="14"/>
+            <circle cx="380" cy="252" r="15"/><circle cx="345" cy="288" r="12"/>
+          </g>
+          <rect x="70" y="400" width="310" height="20" rx="6" fill="#b5502f" opacity=".8"/>
+          <g fill="#14603f" fill-opacity=".85">
+            <rect x="90" y="420" width="90" height="70" rx="6"/><rect x="270" y="420" width="90" height="70" rx="6"/>
+          </g>
+        </svg>
+        <span class="lab" data-i18n-uz>Tok ostidagi soʻri</span><span class="lab" data-i18n-ru>Сури под виноградом</span>
+      </div>
+
+      <div class="tile t-e" data-cat="rooms" tabindex="0" role="button" aria-label="Terrasa">
+        <svg viewBox="0 0 900 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="wE" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#14603f"/><stop offset="100%" stop-color="#0a3325"/></linearGradient></defs>
+          <rect width="900" height="270" fill="url(#wE)"/>
+          <g stroke="#c4ec2f" stroke-opacity=".55" stroke-width="3" fill="none">
+            <path d="M40 170 H860 M40 140 H860"/>
+            <path d="M130 140 V210 M280 140 V210 M430 140 V210 M580 140 V210 M730 140 V210"/>
+          </g>
+          <rect x="330" y="40" width="240" height="80" rx="3" fill="#f1f4ea" opacity=".75"/>
+          <circle cx="120" cy="230" r="30" fill="#c4ec2f" fill-opacity=".4"/>
+          <circle cx="790" cy="235" r="26" fill="#c4ec2f" fill-opacity=".35"/>
+        </svg>
+        <span class="lab" data-i18n-uz>Uchinchi qavat terrasasi</span><span class="lab" data-i18n-ru>Терраса третьего этажа</span>
+      </div>
+
+      <div class="tile t-f" data-cat="yard" tabindex="0" role="button" aria-label="Darvoza">
+        <svg viewBox="0 0 450 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="450" height="270" fill="#161c19"/>
+          <path d="M150 270 V110 a75 75 0 0 1 150 0 V270 Z" fill="#14603f" opacity=".9"/>
+          <g stroke="#0e1210" stroke-opacity=".6" stroke-width="6">
+            <path d="M180 270 V128 M210 270 V116 M240 270 V116 M270 270 V128"/>
+          </g>
+          <path d="M144 270 V108 a81 81 0 0 1 162 0 V270" fill="none" stroke="#c4ec2f" stroke-width="4"/>
+          <g fill="#c4ec2f" fill-opacity=".5">
+            <ellipse cx="160" cy="96" rx="22" ry="11" transform="rotate(-22 160 96)"/>
+            <ellipse cx="225" cy="72" rx="26" ry="13"/>
+            <ellipse cx="290" cy="94" rx="22" ry="11" transform="rotate(24 290 94)"/>
+          </g>
+        </svg>
+        <span class="lab" data-i18n-uz>Komolon koʻchasidan darvoza</span><span class="lab" data-i18n-ru>Ворота с улицы Комолон</span>
+      </div>
+
+      <div class="tile t-g" data-cat="food" tabindex="0" role="button" aria-label="Tandir">
+        <svg viewBox="0 0 450 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="450" height="270" fill="#0f4a34"/>
+          <ellipse cx="225" cy="180" rx="90" ry="66" fill="#b5502f"/>
+          <ellipse cx="225" cy="140" rx="52" ry="26" fill="#0e1210" opacity=".8"/>
+          <ellipse cx="225" cy="140" rx="38" ry="18" fill="#c4ec2f" opacity=".45"/>
+          <g fill="#f1f4ea" fill-opacity=".8">
+            <circle cx="90" cy="200" r="26"/><circle cx="360" cy="200" r="26"/>
+          </g>
+        </svg>
+        <span class="lab" data-i18n-uz>Yakshanba tandiri</span><span class="lab" data-i18n-ru>Воскресный тандыр</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery">
+  <button type="button" class="lb-x" id="lbX"><span data-i18n-uz>Yopish</span><span data-i18n-ru>Закрыть</span> &times;</button>
+  <svg id="lbSvg" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+</div>
+
+<!-- ================= REVIEWS ================= -->
+<section class="rev pad">
+  <div class="wrap">
+    <div class="rev-top rv">
+      <div class="rev-score">4.7<small data-i18n-uz>1 240 ta baho</small><small data-i18n-ru>1 240 оценок</small></div>
+      <h2><span data-i18n-uz>Koʻpchilik bizni xaritadan topadi va keyin <span class="sr">hovli haqida yozadi.</span></span>
+          <span data-i18n-ru>Большинство находит нас на карте, а потом <span class="sr">пишет про двор.</span></span></h2>
+    </div>
+    <div class="rev-track">
+      <figure class="rc">
+        <span class="st" aria-label="5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <q data-i18n-uz>Koʻchadan qaraganda oddiy bino, ichkariga kirsangiz &mdash; butunlay boshqa olam. Hovuz atrofida uch kun oʻtkazdik.</q>
+        <q data-i18n-ru>С улицы обычное здание, а зайдёшь внутрь &mdash; совсем другой мир. Три дня провели у бассейна.</q>
+        <figcaption class="who"><b>Azamat Yo.</b><span data-i18n-uz>Avgust 2025</span><span data-i18n-ru>Август 2025</span></figcaption>
+      </figure>
+      <figure class="rc">
+        <span class="st" aria-label="5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <q data-i18n-uz>Iyulda 40 daraja edi, lekin hovlida salqin. Kechqurun tok ostida choy ichdik, bolalar hovuzda edi.</q>
+        <q data-i18n-ru>В июле было 40 градусов, а во дворе прохладно. Вечером пили чай под виноградом, дети были в бассейне.</q>
+        <figcaption class="who"><b>Ольга П.</b><span data-i18n-uz>Iyul 2025</span><span data-i18n-ru>Июль 2025</span></figcaption>
+      </figure>
+      <figure class="rc">
+        <span class="st" aria-label="5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <q data-i18n-uz>Avtomobil bilan keldim, hovlida bepul turargoh bor &mdash; markazda buni topish qiyin. Xona toza, kondisioner kuchli.</q>
+        <q data-i18n-ru>Приехал на машине, во дворе бесплатная парковка &mdash; в центре такое найти сложно. Номер чистый, кондиционер мощный.</q>
+        <figcaption class="who"><b>Rustam N.</b><span data-i18n-uz>Sentyabr 2025</span><span data-i18n-ru>Сентябрь 2025</span></figcaption>
+      </figure>
+      <figure class="rc">
+        <span class="st" aria-label="5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <q data-i18n-uz>Yakshanba palovi haqiqiy edi. Bir stolda hamma birga oʻtirdi &mdash; boshqa mehmonlar bilan tanishib qoldik.</q>
+        <q data-i18n-ru>Воскресный плов был настоящий. Все сидели за одним столом &mdash; познакомились с другими гостями.</q>
+        <figcaption class="who"><b>Kamila S.</b><span data-i18n-uz>Iyun 2025</span><span data-i18n-ru>Июнь 2025</span></figcaption>
+      </figure>
+      <figure class="rc">
+        <span class="st" aria-label="4">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+        <q data-i18n-uz>Joylashuvi zoʻr, metro yaqin. Xonam koʻchaga qaragan boʻlsa kerak deb oʻyladim &mdash; yoʻq, hammasi hovliga qaragan ekan.</q>
+        <q data-i18n-ru>Расположение отличное, метро рядом. Думала, номер будет выходить на улицу &mdash; нет, все окна во двор.</q>
+        <figcaption class="who"><b>Наргиза Т.</b><span data-i18n-uz>May 2025</span><span data-i18n-ru>Май 2025</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section class="loc" id="location">
+  <div class="bg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="lcG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#19201c"/><stop offset="100%" stop-color="#0a0e0c"/></linearGradient></defs>
+      <rect width="1600" height="900" fill="url(#lcG)"/>
+      <!-- dense mahalla block texture -->
+      <g fill="#f1f4ea" fill-opacity=".045">
+        <rect x="60" y="80" width="150" height="120"/><rect x="240" y="60" width="120" height="150"/>
+        <rect x="60" y="240" width="120" height="110"/><rect x="220" y="250" width="160" height="100"/>
+        <rect x="1180" y="90" width="140" height="130"/><rect x="1360" y="70" width="160" height="150"/>
+        <rect x="1210" y="260" width="130" height="120"/><rect x="1390" y="270" width="120" height="110"/>
+        <rect x="80" y="620" width="150" height="130"/><rect x="270" y="640" width="120" height="110"/>
+        <rect x="1230" y="620" width="150" height="130"/><rect x="1420" y="650" width="120" height="110"/>
+      </g>
+      <g stroke="#f1f4ea" stroke-opacity=".1" stroke-width="1.5" fill="none">
+        <path d="M0 230 H1600 M0 420 H1600 M0 600 H1600"/>
+        <path d="M420 0 V900 M700 0 V900 M980 0 V900 M1160 0 V900"/>
+      </g>
+      <!-- Komolon street highlighted in brick -->
+      <path d="M0 600 H700 V230" stroke="#b5502f" stroke-width="5" fill="none" opacity=".8"/>
+      <!-- our courtyard: a green square inside the grey -->
+      <rect x="640" y="380" width="180" height="150" fill="#14603f" opacity=".75"/>
+      <rect x="640" y="380" width="180" height="150" fill="none" stroke="#c4ec2f" stroke-width="3"/>
+      <circle cx="730" cy="455" r="130" fill="#c4ec2f" opacity=".08"/>
+      <circle cx="730" cy="455" r="12" fill="#c4ec2f"/>
+      <!-- landmark dots + connectors -->
+      <g fill="#b5502f"><circle cx="420" cy="230" r="10"/><circle cx="980" cy="600" r="10"/>
+        <circle cx="1160" cy="230" r="10"/><circle cx="420" cy="750" r="10"/></g>
+      <g stroke="#c4ec2f" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="6 9" fill="none">
+        <path d="M730 455 L420 230"/><path d="M730 455 L980 600"/>
+        <path d="M730 455 L1160 230"/><path d="M730 455 L420 750"/>
+      </g>
+    </svg>
+  </div>
+  <div class="loc-in wrap">
+    <div class="loc-grid">
+      <div class="rv">
+        <span class="kick"><span data-i18n-uz>Manzil</span><span data-i18n-ru>Адрес</span></span>
+        <h2><span data-i18n-uz>Shayxontohurning <span class="sr">qoq oʻrtasida.</span></span>
+            <span data-i18n-ru>В самом центре <span class="sr">Шайхантахура.</span></span></h2>
+        <p class="loc-addr">
+          <span data-i18n-uz>Komolon koʻchasi, 120<br>Shayxontohur tumani, Toshkent</span>
+          <span data-i18n-ru>ул. Комолон, 120<br>Шайхантахурский район, Ташкент</span>
+        </p>
+        <p style="margin-top:20px;color:var(--chalk-dim);max-width:42ch;font-size:.96rem">
+          <span data-i18n-uz>Bizni xaritada topish oson &mdash; koʻchadan esa faqat yashil darvozani qidiring. Boshqa belgi yoʻq.</span>
+          <span data-i18n-ru>На карте нас найти легко &mdash; а с улицы просто ищите зелёные ворота. Другой вывески нет.</span>
+        </p>
+        <a href="tel:+998881307447" class="btn btn-lime magnetic" style="margin-top:26px">+998 88 130 74 47 <span class="ar">&rarr;</span></a>
+      </div>
+      <div class="near rv">
+        <div><b><span data-i18n-uz>Chorsu bozori</span><span data-i18n-ru>Базар Чорсу</span></b><span>1.6 km &middot; 20 <span data-i18n-uz>daq</span><span data-i18n-ru>мин</span></span></div>
+        <div><b><span data-i18n-uz>&laquo;Gʻafur Gʻulom&raquo; metro bekati</span><span data-i18n-ru>Метро &laquo;Гафур Гулям&raquo;</span></b><span>700 m &middot; 9 <span data-i18n-uz>daq</span><span data-i18n-ru>мин</span></span></div>
+        <div><b><span data-i18n-uz>Xast Imom majmuasi</span><span data-i18n-ru>Комплекс Хаст Имам</span></b><span>2.9 km &middot; 12 <span data-i18n-uz>daq</span><span data-i18n-ru>мин</span></span></div>
+        <div><b><span data-i18n-uz>Amir Temur xiyoboni</span><span data-i18n-ru>Сквер Амира Темура</span></b><span>3.2 km &middot; 14 <span data-i18n-uz>daq</span><span data-i18n-ru>мин</span></span></div>
+        <div><b><span data-i18n-uz>Toshkent Siti bogʻi</span><span data-i18n-ru>Парк Tashkent City</span></b><span>2.1 km &middot; 10 <span data-i18n-uz>daq</span><span data-i18n-ru>мин</span></span></div>
+        <div><b><span data-i18n-uz>Toshkent xalqaro aeroporti</span><span data-i18n-ru>Аэропорт Ташкент</span></b><span>11 km &middot; 28 <span data-i18n-uz>daq</span><span data-i18n-ru>мин</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <div class="bg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><radialGradient id="ctG" cx="50%" cy="55%" r="66%">
+        <stop offset="0%" stop-color="#c4ec2f" stop-opacity=".24"/>
+        <stop offset="60%" stop-color="#14603f" stop-opacity=".2"/>
+        <stop offset="100%" stop-color="#0a3325" stop-opacity="0"/></radialGradient></defs>
+      <rect width="1600" height="900" fill="#0f4a34"/>
+      <rect width="1600" height="900" fill="url(#ctG)"/>
+      <!-- an open gate, wide -->
+      <path d="M560 900 V420 a240 240 0 0 1 480 0 V900" fill="none" stroke="#c4ec2f" stroke-opacity=".35" stroke-width="4"/>
+      <path d="M600 900 V430 a200 200 0 0 1 400 0 V900 Z" fill="#c4ec2f" opacity=".07"/>
+      <g fill="#c4ec2f" fill-opacity=".2">
+        <ellipse cx="580" cy="400" rx="60" ry="30" transform="rotate(-24 580 400)"/>
+        <ellipse cx="720" cy="330" rx="70" ry="34" transform="rotate(-10 720 330)"/>
+        <ellipse cx="880" cy="326" rx="70" ry="34" transform="rotate(12 880 326)"/>
+        <ellipse cx="1020" cy="398" rx="60" ry="30" transform="rotate(26 1020 398)"/>
+      </g>
+      <g stroke="#c4ec2f" stroke-opacity=".08" stroke-width="1.5" fill="none">
+        <path d="M0 740 H1600 M0 810 H1600 M0 875 H1600"/>
+      </g>
+    </svg>
+  </div>
+  <div class="cta-in rv-s">
+    <span class="kick bare" style="justify-content:center"><span data-i18n-uz>Kutamiz</span><span data-i18n-ru>Ждём вас</span></span>
+    <h2 style="margin-top:18px">
+      <span data-i18n-uz>DARVOZA <span class="sr">ochiq.</span></span>
+      <span data-i18n-ru>ВОРОТА <span class="sr">открыты.</span></span>
+    </h2>
+    <p data-i18n-uz>Kuniga bir marta kimdir bu darvozani birinchi marta ochadi va bir soniya toʻxtab qoladi. Navbat sizniki.</p>
+    <p data-i18n-ru>Раз в день кто-то открывает эти ворота впервые и на секунду замирает. Ваша очередь.</p>
+    <div class="cta-btns">
+      <a href="#book" class="btn btn-lime magnetic"><span data-i18n-uz>Bron qilish</span><span data-i18n-ru>Забронировать</span><span class="ar">&rarr;</span></a>
+      <a href="tel:+998881307447" class="btn btn-brick magnetic">+998 88 130 74 47</a>
+      <a href="#location" class="btn btn-line magnetic"><span data-i18n-uz>Xaritada koʻrish</span><span data-i18n-ru>Показать на карте</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="fb">
+        <a href="#top" class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="3" y="3" width="26" height="26" fill="none" stroke="#c4ec2f" stroke-width="2"/>
+            <path d="M16 26 V13" stroke="#c4ec2f" stroke-width="2"/>
+            <path d="M16 15 c-8 0 -8 -8 0 -9 8 1 8 9 0 9 Z" fill="#c4ec2f"/>
+          </svg>
+          <b>Greenway</b>
+        </a>
+        <p data-i18n-uz>Toshkent markazidagi ichki hovliga qurilgan 24 xonali mehmonxona.</p>
+        <p data-i18n-ru>Отель на 24 номера вокруг внутреннего двора в центре Ташкента.</p>
+      </div>
+      <div>
+        <h4 data-i18n-uz>Aloqa</h4><h4 data-i18n-ru>Контакты</h4>
+        <span class="fl" data-i18n-uz>Komolon koʻchasi, 120, Shayxontohur, Toshkent</span>
+        <span class="fl" data-i18n-ru>ул. Комолон, 120, Шайхантахур, Ташкент</span>
+        <a href="tel:+998881307447">+998 88 130 74 47</a>
+      </div>
+      <div>
+        <h4 data-i18n-uz>Sahifalar</h4><h4 data-i18n-ru>Разделы</h4>
+        <a href="#courtyard"><span data-i18n-uz>Hovli</span><span data-i18n-ru>Двор</span></a>
+        <a href="#rooms"><span data-i18n-uz>Xonalar</span><span data-i18n-ru>Номера</span></a>
+        <a href="#gallery"><span data-i18n-uz>Galereya</span><span data-i18n-ru>Галерея</span></a>
+        <a href="#location"><span data-i18n-uz>Manzil</span><span data-i18n-ru>Адрес</span></a>
+      </div>
+      <div>
+        <h4 data-i18n-uz>Maʼlumot</h4><h4 data-i18n-ru>Информация</h4>
+        <span class="fl" data-i18n-uz>Kirish 14:00 &middot; Chiqish 12:00</span>
+        <span class="fl" data-i18n-ru>Заезд 14:00 &middot; Выезд 12:00</span>
+        <span class="fl" data-i18n-uz>Nonushta va turargoh narxga kiradi</span>
+        <span class="fl" data-i18n-ru>Завтрак и парковка включены</span>
+        <span class="fl" data-i18n-uz>Hovuz: may &ndash; sentabr</span>
+        <span class="fl" data-i18n-ru>Бассейн: май &ndash; сентябрь</span>
+      </div>
+    </div>
+    <div class="foot-b">
+      <span>&copy; 2026 GREENWAY HOTEL</span>
+      <span data-i18n-uz>Namoyish uchun sayt maketi</span><span data-i18n-ru>Демонстрационный макет сайта</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  var loader = document.getElementById('loader');
+  function hideLoader(){ if(loader) loader.classList.add('done'); }
+  window.addEventListener('load', function(){ setTimeout(hideLoader, reduce ? 0 : 2350); });
+  setTimeout(hideLoader, 5500);
+
+  var langBtns = document.querySelectorAll('[data-lang-btn]');
+  Array.prototype.forEach.call(langBtns, function(b){
+    b.addEventListener('click', function(){
+      var l = b.getAttribute('data-lang-btn');
+      document.documentElement.setAttribute('data-lang', l);
+      Array.prototype.forEach.call(langBtns, function(o){
+        o.classList.toggle('active', o.getAttribute('data-lang-btn') === l);
+      });
+    });
+  });
+
+  var cur = document.getElementById('cursor');
+  if(fine && cur){
+    window.addEventListener('mousemove', function(e){
+      cur.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px) translate(-50%,-50%)';
+    }, {passive:true});
+    Array.prototype.forEach.call(document.querySelectorAll('a,button,.tile,input,select'), function(el){
+      el.addEventListener('mouseenter', function(){ cur.classList.add('big'); });
+      el.addEventListener('mouseleave', function(){ cur.classList.remove('big'); });
+    });
+  }
+
+  if(fine && !reduce){
+    Array.prototype.forEach.call(document.querySelectorAll('.magnetic'), function(el){
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width/2;
+        var y = e.clientY - r.top - r.height/2;
+        el.style.transform = 'translate(' + (x*0.24).toFixed(2) + 'px,' + (y*0.34).toFixed(2) + 'px)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+    });
+  }
+
+  var bar = document.getElementById('progress');
+  var head = document.getElementById('siteHead');
+  var pin = document.querySelector('.rooms');
+  var track = document.getElementById('rTrack');
+  var fill = document.getElementById('rFill');
+  var ticking = false;
+
+  function frame(){
+    ticking = false;
+    var de = document.documentElement;
+    var max = de.scrollHeight - de.clientHeight;
+    if(bar) bar.style.width = (max > 0 ? (de.scrollTop / max) * 100 : 0) + '%';
+    if(head) head.classList.toggle('stuck', de.scrollTop > 40);
+    if(pin && track){
+      var r = pin.getBoundingClientRect();
+      var total = r.height - window.innerHeight;
+      if(total > 0){
+        var p = Math.max(0, Math.min(1, -r.top / total));
+        var view = track.parentElement;
+        var span = Math.max(0, track.scrollWidth - view.clientWidth + 60);
+        track.style.transform = 'translateX(' + (-p * span).toFixed(1) + 'px)';
+        if(fill) fill.style.width = (p * 100).toFixed(2) + '%';
+      }
+    }
+  }
+  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  frame();
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.1, rootMargin:'0px 0px -6% 0px'});
+  Array.prototype.forEach.call(document.querySelectorAll('.rv,.rv-s'), function(el){ io.observe(el); });
+
+  var fbtns = document.querySelectorAll('.gfil button');
+  var tiles = document.querySelectorAll('.tile');
+  Array.prototype.forEach.call(fbtns, function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-f');
+      Array.prototype.forEach.call(fbtns, function(o){ o.classList.toggle('active', o === b); });
+      Array.prototype.forEach.call(tiles, function(t){
+        t.classList.toggle('hide', f !== 'all' && t.getAttribute('data-cat') !== f);
+      });
+    });
+  });
+
+  var lb = document.getElementById('lb'), lbSvg = document.getElementById('lbSvg'), lbX = document.getElementById('lbX');
+  function openTile(t){
+    var s = t.querySelector('svg');
+    if(!s || !lb || !lbSvg) return;
+    lbSvg.setAttribute('viewBox', s.getAttribute('viewBox') || '0 0 900 560');
+    lbSvg.innerHTML = s.innerHTML;
+    lb.classList.add('open');
+  }
+  function closeLb(){ if(lb) lb.classList.remove('open'); }
+  Array.prototype.forEach.call(tiles, function(t){
+    t.addEventListener('click', function(){ openTile(t); });
+    t.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openTile(t); } });
+  });
+  if(lbX) lbX.addEventListener('click', closeLb);
+  if(lb) lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  window.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+})();
+</script>
+
+</body>
+</html>
